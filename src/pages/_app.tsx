@@ -2,6 +2,8 @@ import type { AppProps } from 'next/app';
 import { HelmetProvider } from 'react-helmet-async';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer';
 import '../index.css';
 
 function MyApp({ Component, pageProps }: AppProps) {
@@ -14,7 +16,13 @@ function MyApp({ Component, pageProps }: AppProps) {
         <meta charSet="utf-8" />
       </Head>
       <HelmetProvider>
-        <Component {...pageProps} key={router.asPath} />
+        <div className="flex flex-col min-h-screen">
+          <Header />
+          <main className="flex-grow pt-20">
+            <Component {...pageProps} key={router.asPath} />
+          </main>
+          <Footer />
+        </div>
       </HelmetProvider>
     </>
   );

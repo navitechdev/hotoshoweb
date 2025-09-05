@@ -40,9 +40,9 @@ const Footer: React.FC = () => {
     {
       title: 'Контакты',
       links: [
-        { name: '+7 (123) 456-78-90', href: 'tel:+71234567890', icon: <FaPhone className="mr-2" /> },
+        { name: '+7 (977) 722-12-15', href: 'tel:+79777221215', icon: <FaPhone className="mr-2" /> },
         { name: 'info@n-buryatii.ru', href: 'mailto:info@n-buryatii.ru', icon: <FaEnvelope className="mr-2" /> },
-        { name: 'Республика Бурятия, г. Улан-Удэ', href: '#', icon: <FaMapMarkerAlt className="mr-2" /> },
+        { name: 'г. Москва', href: '#', icon: <FaMapMarkerAlt className="mr-2" /> },
       ],
     },
   ];
@@ -68,7 +68,7 @@ const Footer: React.FC = () => {
           >
             <h3 className="text-xl font-bold mb-4">Наследие Бурятии</h3>
             <p className="text-gray-300 mb-4">
-              Профессиональный питомник бурят-монгольских волкодавов (хотошо). Занимаемся разведением и сохранением этой замечательной породы.
+              Профессиональный питомник Наследие Бурятии Хотошо/Бурятская собака. Занимаемся разведением и сохранением этой замечательной породы.
             </p>
             <div className="flex space-x-4 mt-6">
               {socialLinks.map((social) => (
@@ -157,7 +157,7 @@ const Footer: React.FC = () => {
         <div className="border-t border-white/10 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm">
-              &copy; {currentYear} Наследие Бурятии. Все права защищены.
+              &copy; {currentYear} Navitech 2025. Все права защищены.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <Link href="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">

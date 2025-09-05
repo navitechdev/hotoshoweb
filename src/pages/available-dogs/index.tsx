@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaPaw } from 'react-icons/fa';
-import Dogs from '../Dogs';
+import Dogs from '../dogs';
 
 const AvailableDogsPage = () => {
   return (
