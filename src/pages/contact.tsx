@@ -16,7 +16,7 @@ const Contact: React.FC = () => {
     subject: '',
     message: '',
   });
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{success: boolean; message: string} | null>(null);
 
@@ -31,7 +31,7 @@ const Contact: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -42,13 +42,13 @@ const Contact: React.FC = () => {
       });
 
       const data = await response.json();
-      
+
       if (data.success) {
         setSubmitStatus({
           success: true,
           message: data.message || 'Ваше сообщение успешно отправлено! Мы свяжемся с вами в ближайшее время.'
         });
-        
+
         // Reset form
         setFormData({
           name: '',
@@ -68,7 +68,7 @@ const Contact: React.FC = () => {
       });
     } finally {
       setIsSubmitting(false);
-      
+
       // Clear status message after 5 seconds
       setTimeout(() => {
         setSubmitStatus(null);
@@ -108,9 +108,9 @@ const Contact: React.FC = () => {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-transparent"></div>
         </div>
-        
+
         <div className="container mx-auto px-4 relative z-10">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -129,7 +129,7 @@ const Contact: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-12">
             {/* Contact Form */}
-            <motion.div 
+            <motion.div
               className="lg:w-1/2"
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -138,7 +138,7 @@ const Contact: React.FC = () => {
             >
               <div className="bg-white rounded-xl shadow-lg p-8">
                 <h2 className="text-2xl font-bold mb-6">Напишите нам</h2>
-                
+
                 {submitStatus && (
                   <div className={`p-4 mb-6 rounded-lg ${
                     submitStatus.success ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
@@ -146,7 +146,7 @@ const Contact: React.FC = () => {
                     {submitStatus.message}
                   </div>
                 )}
-                
+
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
@@ -164,7 +164,7 @@ const Contact: React.FC = () => {
                         placeholder="Иван Иванов"
                       />
                     </div>
-                    
+
                     <div>
                       <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
                         Email <span className="text-red-500">*</span>
@@ -181,7 +181,7 @@ const Contact: React.FC = () => {
                       />
                     </div>
                   </div>
-                  
+
                   <div>
                     <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
                       Телефон
@@ -196,7 +196,7 @@ const Contact: React.FC = () => {
                       placeholder="+7 (___) ___-____"
                     />
                   </div>
-                  
+
                   <div>
                     <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
                       Тема <span className="text-red-500">*</span>
@@ -216,7 +216,7 @@ const Contact: React.FC = () => {
                       <option value="other">Другое</option>
                     </select>
                   </div>
-                  
+
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
                       Сообщение <span className="text-red-500">*</span>
@@ -232,11 +232,11 @@ const Contact: React.FC = () => {
                       placeholder="Ваше сообщение..."
                     ></textarea>
                   </div>
-                  
+
                   <div className="pt-2">
-                    <Button 
-                      type="submit" 
-                      size="lg" 
+                    <Button
+                      type="submit"
+                      size="lg"
                       className="w-full flex items-center justify-center"
                       disabled={isSubmitting}
                     >
@@ -253,9 +253,9 @@ const Contact: React.FC = () => {
                 </form>
               </div>
             </motion.div>
-            
+
             {/* Contact Info */}
-            <motion.div 
+            <motion.div
               className="lg:w-1/2"
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -266,10 +266,10 @@ const Contact: React.FC = () => {
                 <div className="bg-gray-50 p-8 rounded-xl">
                   <h2 className="text-2xl font-bold mb-6">Контактная информация</h2>
                   <p className="text-gray-600 mb-6">
-                    Мы всегда рады общению с любителями породы бурят-монгольский волкодав. 
+                    Мы всегда рады общению с любителями породы Хотошо/Бурятская собака.
                     Свяжитесь с нами удобным для вас способом, и мы ответим в ближайшее время.
                   </p>
-                  
+
                   <div className="space-y-6">
                     {contactInfoList.map((item, index) => (
                       <div key={index} className="flex">
@@ -279,8 +279,8 @@ const Contact: React.FC = () => {
                         <div>
                           <h3 className="font-medium text-gray-900">{item.title}</h3>
                           {item.href ? (
-                            <a 
-                              href={item.href} 
+                            <a
+                              href={item.href}
                               className="text-gray-600 hover:text-accent transition-colors"
                             >
                               {item.content}
@@ -292,7 +292,7 @@ const Contact: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  
+
                   <div className="mt-8">
                     <h3 className="font-medium text-gray-900 mb-3">Мы в соцсетях</h3>
                     <div className="flex space-x-4">
@@ -315,7 +315,7 @@ const Contact: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="bg-gray-50 p-8 rounded-xl">
                   <h2 className="text-2xl font-bold mb-6">Как добраться</h2>
                   <div className="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden bg-gray-200">
@@ -325,11 +325,11 @@ const Contact: React.FC = () => {
                     </div>
                   </div>
                   <p className="mt-4 text-sm text-gray-500">
-                    Питомник находится в экологически чистом районе с просторными вольерами для собак. 
+                    Питомник находится в экологически чистом районе с просторными вольерами для собак.
                     Посещение возможно по предварительной записи.
                   </p>
                 </div>
-                
+
                 <div className="bg-primary text-white p-8 rounded-xl">
                   <h2 className="text-2xl font-bold mb-4">Частые вопросы</h2>
                   <div className="space-y-4">
@@ -363,7 +363,7 @@ const Contact: React.FC = () => {
           </div>
         </div>
       </section>
-      
+
       {/* CTA Section */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4 text-center">
