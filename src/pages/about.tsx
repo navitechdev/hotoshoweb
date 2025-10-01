@@ -53,18 +53,18 @@ const About: React.FC = () => {
       {/* Hero Section */}
       <section className="relative py-20 md:py-32 bg-gray-900 text-white">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src={aboutHero} 
-            alt="О питомнике" 
+          <Image
+            src={aboutHero}
+            alt="О питомнике"
             fill
             className="object-cover opacity-40"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-gray-900/80"></div>
         </div>
-        
+
         <div className="container mx-auto px-4 relative z-10">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -72,7 +72,7 @@ const About: React.FC = () => {
           >
             <h1 className="text-4xl md:text-6xl font-bold mb-6">О нашем питомнике</h1>
             <p className="text-xl md:text-2xl text-gray-200 mb-8">
-              Сохранение и развитие породы бурят-монгольский волкодав с любовью и профессионализмом
+              Сохранение и развитие породы Хотошо/Бурятская собака с любовью и профессионализмом
             </p>
             <div className="flex flex-wrap justify-center gap-4">
                 <Button as={Link} href="/contact" variant="primary" className="mt-8">
@@ -90,7 +90,7 @@ const About: React.FC = () => {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <motion.div 
+            <motion.div
               className="lg:w-1/2"
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -100,13 +100,13 @@ const About: React.FC = () => {
               <h2 className="text-3xl md:text-4xl font-bold mb-6">Наша история</h2>
               <div className="w-20 h-1 bg-accent mb-6"></div>
               <p className="text-gray-600 mb-6">
-                Питомник «Наследие Бурятии» был основан в 2010 году с целью сохранения и популяризации 
-                аборигенной породы Хотошо/Бурятская собака. Начав с пары собак, сегодня 
+                Питомник «Наследие Бурятии» был основан в 2010 году с целью сохранения и популяризации
+                аборигенной породы Хотошо/Бурятская собака. Начав с пары собак, сегодня
                 мы гордимся тем, что являемся одним из ведущих питомников по разведению этой удивительной породы.
               </p>
               <p className="text-gray-600 mb-8">
-                Наш питомник зарегистрирован в Российской Кинологической Федерации (РКФ) и Международной 
-                Кинологической Федерации (FCI). Мы строго следуем стандартам породы и уделяем особое 
+                Наш питомник зарегистрирован в Российской Кинологической Федерации (РКФ) и Международной
+                Кинологической Федерации (FCI). Мы строго следуем стандартам породы и уделяем особое
                 внимание здоровью, психике и рабочим качествам наших собак.
               </p>
               <div className="grid grid-cols-2 gap-4 mb-8">
@@ -121,8 +121,8 @@ const About: React.FC = () => {
                 Узнать о породе
               </Button>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               className="lg:w-1/2"
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -130,9 +130,9 @@ const About: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <div className="relative rounded-xl overflow-hidden shadow-2xl">
-                <Image 
-                  src={aboutHero} 
-                  alt="Наш питомник" 
+                <Image
+                  src={aboutHero}
+                  alt="Наш питомник"
                   className="w-full h-auto"
                   width={600}
                   height={400}
@@ -150,7 +150,7 @@ const About: React.FC = () => {
       {/* Our Mission */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -160,13 +160,13 @@ const About: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Наша миссия</h2>
             <div className="w-20 h-1 bg-accent mx-auto mb-6"></div>
             <p className="text-gray-600 max-w-3xl mx-auto">
-              Мы стремимся сохранить и приумножить генофонд Хотошо, 
+              Мы стремимся сохранить и приумножить генофонд Хотошо,
               поддерживая его уникальные качества и рабочие характеристики.
             </p>
           </motion.div>
-          
+
           <div className="grid md:grid-cols-3 gap-8">
-            <motion.div 
+            <motion.div
               className="bg-white p-8 rounded-xl shadow-md text-center"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -178,12 +178,12 @@ const About: React.FC = () => {
               </div>
               <h3 className="text-xl font-semibold mb-3">Сохранение породы</h3>
               <p className="text-gray-600">
-                Мы работаем над сохранением чистоты породы и её уникальных качеств, 
+                Мы работаем над сохранением чистоты породы и её уникальных качеств,
                 строго следуя стандартам и проводя тщательный отбор производителей.
               </p>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               className="bg-white p-8 rounded-xl shadow-md text-center"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -195,12 +195,12 @@ const About: React.FC = () => {
               </div>
               <h3 className="text-xl font-semibold mb-3">Здоровье и забота</h3>
               <p className="text-gray-600">
-                Мы обеспечиваем нашим собакам отличные условия содержания, 
+                Мы обеспечиваем нашим собакам отличные условия содержания,
                 сбалансированное питание и регулярный ветеринарный контроль.
               </p>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               className="bg-white p-8 rounded-xl shadow-md text-center"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -212,7 +212,7 @@ const About: React.FC = () => {
               </div>
               <h3 className="text-xl font-semibold mb-3">Поддержка владельцев</h3>
               <p className="text-gray-600">
-                Мы сопровождаем наших щенков на протяжении всей их жизни, 
+                Мы сопровождаем наших щенков на протяжении всей их жизни,
                 предоставляя консультации и поддержку их новым владельцам.
               </p>
             </motion.div>
@@ -223,7 +223,7 @@ const About: React.FC = () => {
       {/* Our Team */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -236,7 +236,7 @@ const About: React.FC = () => {
               Наши специалисты - это команда профессионалов, преданных своему делу и любящих этих удивительных собак.
             </p>
           </motion.div>
-          
+
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {teamMembers.map((member, index) => (
               <motion.div

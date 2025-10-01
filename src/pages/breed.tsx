@@ -49,9 +49,9 @@ const Breed: React.FC = () => {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-transparent"></div>
         </div>
-        
+
         <div className="container mx-auto px-4 relative z-10">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -77,7 +77,7 @@ const Breed: React.FC = () => {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-12 items-center">
-            <motion.div 
+            <motion.div
               className="lg:w-1/2"
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -88,30 +88,30 @@ const Breed: React.FC = () => {
               <div className="w-20 h-1 bg-accent mb-6"></div>
               <div className="space-y-4 text-gray-700">
                 <p>
-                  Хотошо/Бурятская собака — древняя аборигенная порода собак, традиционно разводимая в Бурятии, Монголии и прилегающих регионах. 
+                  Хотошо/Бурятская собака — древняя аборигенная порода собак, традиционно разводимая в Бурятии, Монголии и прилегающих регионах.
                   Эти собаки известны своей преданностью, умом и отличными охранными качествами.
                 </p>
                 <p>
-                  Название "хотошо" переводится с бурятского как "дворовый волк" или "собака, охраняющая подворье". 
+                  Название "хотошо" переводится с бурятского как "дворовый волк" или "собака, охраняющая подворье".
                   Эти собаки веками использовались кочевыми народами для охраны жилища, выпаса скота и охоты.
                 </p>
                 <p>
-                  Современные хотошо сохранили все лучшие качества своих предков: выносливость, неприхотливость, 
+                  Современные хотошо сохранили все лучшие качества своих предков: выносливость, неприхотливость,
                   отличные охранные качества и преданность своей семье.
                 </p>
               </div>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               className="lg:w-1/2 rounded-xl overflow-hidden shadow-2xl"
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <img 
-                src="/path/to/breed-main.jpg" 
-                alt="Хотошо/Бурятская собака" 
+              <img
+                src="/images/BTbreed.jpg"
+                alt="Хотошо/Бурятская собака"
                 className="w-full h-auto"
               />
             </motion.div>
@@ -122,7 +122,7 @@ const Breed: React.FC = () => {
       {/* Characteristics */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             className="text-center mb-12"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -136,7 +136,7 @@ const Breed: React.FC = () => {
           <div className="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
             <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
               {characteristics.map((char, index) => (
-                <motion.div 
+                <motion.div
                   key={index}
                   className="p-6"
                   initial={{ opacity: 0, y: 20 }}
@@ -156,7 +156,7 @@ const Breed: React.FC = () => {
       {/* Care Tips */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -196,7 +196,7 @@ const Breed: React.FC = () => {
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-12 items-center">
-            <motion.div 
+            <motion.div
               className="lg:w-1/2 order-2 lg:order-1"
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -207,30 +207,30 @@ const Breed: React.FC = () => {
               <div className="w-20 h-1 bg-accent mb-6"></div>
               <div className="space-y-4 text-gray-700">
                 <p>
-                  Хотошо/Бурятская собака — одна из древнейших пород собак, чья история насчитывает несколько тысяч лет. 
+                  Хотошо/Бурятская собака — одна из древнейших пород собак, чья история насчитывает несколько тысяч лет.
                   Археологические находки подтверждают, что подобные собаки жили на территории современной Бурятии и Монголии еще в I тысячелетии до нашей эры.
                 </p>
                 <p>
-                  Традиционно хотошо использовались кочевыми народами Центральной Азии для охраны жилищ и скота, 
+                  Традиционно хотошо использовались кочевыми народами Центральной Азии для охраны жилищ и скота,
                   а также как охотничьи и ездовые собаки. Их ценили за выносливость, неприхотливость и преданность.
                 </p>
                 <p>
-                  В XX веке порода оказалась на грани исчезновения, но благодаря усилиям энтузиастов в лице Терегуловой М.В. и Батова Н.Н. была восстановлена. 
+                  В XX веке порода оказалась на грани исчезновения, но благодаря усилиям энтузиастов в лице Терегуловой М.В. и Батова Н.Н. была восстановлена.
                   В 2000 году порода была официально признана Российской кинологической федерацией (РКФ).
                 </p>
               </div>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               className="lg:w-1/2 order-1 lg:order-2 rounded-xl overflow-hidden shadow-2xl"
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <img 
-                src="/path/to/breed-history.jpg" 
-                alt="История породы Хотошо/Бурятская собака" 
+              <img
+                src="/images/1855.jpg"
+                alt="История породы Хотошо/Бурятская собака"
                 className="w-full h-auto"
               />
             </motion.div>
@@ -241,7 +241,7 @@ const Breed: React.FC = () => {
       {/* Character */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -357,10 +357,10 @@ const Breed: React.FC = () => {
               Свяжитесь с нами, чтобы узнать о доступных щенках или задать любые вопросы о породе
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Button as={Link} to="/contact" size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+              <Button as={Link} href="/contact" size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
                 Связаться с нами
               </Button>
-              <Button as={Link} to="/puppies" size="lg" className="bg-white text-primary hover:bg-gray-100">
+              <Button as={Link} href="/puppies" size="lg" className="bg-white text-primary hover:bg-gray-100">
                 Смотреть щенков
               </Button>
             </div>

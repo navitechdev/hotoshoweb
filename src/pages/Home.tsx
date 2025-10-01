@@ -32,7 +32,7 @@ type FeatureCardProps = {
 };
 
 const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description }) => (
-  <motion.div 
+  <motion.div
     className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow"
     whileHover={{ y: -5 }}
   >
@@ -82,17 +82,17 @@ const Home: React.FC = () => {
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center text-center text-white bg-gray-900">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src={heroImage} 
-            alt="{Хотошо/Бурятская собака}" 
+          <Image
+            src={heroImage}
+            alt="{Хотошо/Бурятская собака}"
             fill
             className="object-cover opacity-70"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent" />
         </div>
-        
-        <motion.div 
+
+        <motion.div
           className="container mx-auto px-4 z-10"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -105,22 +105,22 @@ const Home: React.FC = () => {
             Сохранение и развитие аборигенной породы с любовью и заботой
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button 
-              href="/available-dogs" 
+            <Button
+              href="/available-dogs"
               size="lg"
             >
               Наши собаки
             </Button>
-            <Button 
-              href="/about" 
-              variant="outline" 
+            <Button
+              href="/about"
+              variant="outline"
               size="lg"
             >
               О нас
             </Button>
           </div>
         </motion.div>
-        
+
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
           <FaPaw className="text-2xl text-white" />
         </div>
@@ -129,7 +129,7 @@ const Home: React.FC = () => {
       {/* Features Section */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -142,7 +142,7 @@ const Home: React.FC = () => {
               Наш питомник предлагает здоровых, воспитанных щенков с отличной родословной и полным пакетом документов.
             </p>
           </motion.div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -156,7 +156,7 @@ const Home: React.FC = () => {
                 description="Все наши собаки имеют документы РКФ и происходят от титулованных производителей."
               />
             </motion.div>
-            
+
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -169,7 +169,7 @@ const Home: React.FC = () => {
                 description="Все щенки проходят ветеринарный контроль, вакцинацию и дегельминтизацию."
               />
             </motion.div>
-            
+
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -189,7 +189,7 @@ const Home: React.FC = () => {
       {/* Featured Dogs */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -202,7 +202,7 @@ const Home: React.FC = () => {
               Познакомьтесь с нашими звездами - гордостью питомника «Наследие Бурятии»
             </p>
           </motion.div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
             {dogs.map((dog, index) => (
               <motion.div
@@ -212,7 +212,7 @@ const Home: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <DogCard 
+                <DogCard
                   id={dog.id}
                   name={dog.name}
                   title={dog.title}
@@ -223,8 +223,8 @@ const Home: React.FC = () => {
               </motion.div>
             ))}
           </div>
-          
-          <motion.div 
+
+          <motion.div
             className="text-center mt-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -242,7 +242,7 @@ const Home: React.FC = () => {
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <motion.div 
+            <motion.div
               className="lg:w-1/2"
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -250,9 +250,9 @@ const Home: React.FC = () => {
               transition={{ duration: 0.8 }}
             >
               <div className="relative rounded-xl overflow-hidden shadow-2xl">
-                <Image 
-                  src={puppy2} 
-                  alt="О питомнике" 
+                <Image
+                  src={puppy2}
+                  alt="О питомнике"
                   className="w-full h-auto"
                   width={600}
                   height={400}
@@ -263,8 +263,8 @@ const Home: React.FC = () => {
                 </div>
               </div>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               className="lg:w-1/2"
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -274,11 +274,11 @@ const Home: React.FC = () => {
               <h2 className="text-3xl md:text-4xl font-bold mb-6">О нашем питомнике</h2>
               <div className="w-20 h-1 bg-accent mb-6"></div>
               <p className="text-gray-600 mb-6">
-                Питомник «Наследие Бурятии» занимается разведением и сохранением Хотошо/Бурятская собака с 2010 года. 
+                Питомник «Наследие Бурятии» занимается разведением и сохранением Хотошо/Бурятская собака с 2010 года.
                 Наша миссия — сохранить и приумножить генофонд этой удивительной аборигенной породы.
               </p>
               <p className="text-gray-600 mb-8">
-                Все наши собаки проходят тщательный отбор, имеют отличную родословную и участвуют в выставках. 
+                Все наши собаки проходят тщательный отбор, имеют отличную родословную и участвуют в выставках.
                 Мы гордимся тем, что наши выпускники становятся не только домашними любимцами, но и чемпионами выставок.
               </p>
               <Button href="/about" variant="outline">
