@@ -116,10 +116,11 @@ const Dogs: React.FC = () => {
                 className="pl-10 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent"
                 value={filters.search}
                 onChange={(e) => setFilters({...filters, search: e.target.value})}
+                aria-label="Поиск собак по кличке"
               />
             </div>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               onClick={() => setShowFilters(!showFilters)}
               className="flex items-center gap-2"
             >
@@ -131,11 +132,13 @@ const Dogs: React.FC = () => {
             <div className="bg-white p-4 rounded-lg shadow-md mb-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Пол</label>
-                  <select 
+                  <label htmlFor="gender-filter" className="block text-sm font-medium text-gray-700 mb-1">Пол</label>
+                  <select
+                    id="gender-filter"
                     className="w-full p-2 border border-gray-300 rounded-lg"
                     value={filters.gender}
                     onChange={(e) => setFilters({...filters, gender: e.target.value})}
+                    aria-label="Фильтр по полу собаки"
                   >
                     <option value="all">Все</option>
                     <option value="male">Кобели</option>
