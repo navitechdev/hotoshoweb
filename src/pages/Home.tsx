@@ -4,6 +4,8 @@ import { FaPaw, FaHeart, FaShieldAlt } from 'react-icons/fa';
 import Button from '../components/ui/Button';
 import TestimonialCarousel from '../components/sections/TestimonialCarousel';
 import DogCard from '../components/cards/DogCard';
+import FeatureCard from '../components/ui/FeatureCard';
+import CTASection from '../components/sections/CTASection';
 import type { StaticImageData } from 'next/image';
 
 // Images
@@ -25,22 +27,7 @@ interface DogCardProps {
   age: string;
 }
 
-type FeatureCardProps = {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-};
-
-const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description }) => (
-  <motion.div
-    className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow"
-    whileHover={{ y: -5 }}
-  >
-    <div className="text-4xl text-accent mb-4">{icon}</div>
-    <h3 className="text-xl font-semibold mb-2">{title}</h3>
-    <p className="text-gray-600">{description}</p>
-  </motion.div>
-);
+// FeatureCard component moved to src/components/ui/FeatureCard.tsx
 
 const Home: React.FC = () => {
   const dogs: Array<{
@@ -144,44 +131,9 @@ const Home: React.FC = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <FeatureCard
-                icon={<FaPaw />}
-                title="Чистокровные щенки"
-                description="Все наши собаки имеют документы РКФ и происходят от титулованных производителей."
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <FeatureCard
-                icon={<FaHeart />}
-                title="Забота о здоровье"
-                description="Все щенки проходят ветеринарный контроль, вакцинацию и дегельминтизацию."
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <FeatureCard
-                icon={<FaShieldAlt />}
-                title="Пожизненная поддержка"
-                description="Мы всегда на связи с нашими покупателями и готовы помочь советом в любое время."
-              />
-            </motion.div>
+            <FeatureCard icon={<FaPaw />} title="Чистокровные щенки" description="Все наши собаки имеют документы РКФ и происходят от титулованных производителей." />
+            <FeatureCard icon={<FaHeart />} title="Забота о здоровье" description="Все щенки проходят ветеринарный контроль, вакцинацию и дегельминтизацию." />
+            <FeatureCard icon={<FaShieldAlt />} title="Пожизненная поддержка" description="Мы всегда на связи с нашими покупателями и готовы помочь советом в любое время." />
           </div>
         </div>
       </section>
@@ -289,33 +241,8 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
       <TestimonialCarousel />
-
-      {/* CTA Section */}
-      <section className="py-20 bg-primary text-white">
-        <div className="container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Готовы завести щенка?</h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto">
-              Свяжитесь с нами, чтобы узнать о доступных щенках или задать любые вопросы
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Button href="/contact" size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                Связаться с нами
-              </Button>
-              <Button href="/available-puppies" size="lg" className="bg-white text-primary hover:bg-gray-100">
-                Доступные щенки
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <CTASection />
     </div>
   );
 };

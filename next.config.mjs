@@ -14,8 +14,8 @@ const nextConfig = {
   },
 
   // Enable static exports for static site generation
-  output: 'export',
-
+  // Note: `output: 'export'` removed so server/API routes (e.g. /api/contact) work when deployed.
+  // Keep trailingSlash behavior if you want pretty URLs; adjust below as needed.
   // Add a trailing slash to all paths
   trailingSlash: true,
 

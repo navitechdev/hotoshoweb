@@ -7,6 +7,8 @@ import { FaPaw, FaAward, FaUsers, FaHeart, FaShieldAlt } from 'react-icons/fa';
 // Components
 import Button from '../components/ui/Button';
 import TeamMemberCard from '../components/cards/TeamMemberCard';
+import FeatureCard from '../components/ui/FeatureCard';
+import CTASection from '../components/sections/CTASection';
 
 // Images - using require for static imports to support blurDataURL
 const aboutHero = require('../../public/images/about.jpg');
@@ -17,7 +19,7 @@ const About: React.FC = () => {
   const teamMembers = [
     {
       id: 1,
-      name: 'Ольга Иванова',
+      name: 'Никонова Инесса Владимировна',
       role: 'Основатель питомника',
       bio: 'Кинолог с 15-летним стажем, эксперт по породе бурят-монгольский волкодав.',
       image: team1,
@@ -165,58 +167,11 @@ const About: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <motion.div
-              className="bg-white p-8 rounded-xl shadow-md text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center text-2xl text-accent mx-auto mb-4">
-                <FaPaw />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Сохранение породы</h3>
-              <p className="text-gray-600">
-                Мы работаем над сохранением чистоты породы и её уникальных качеств,
-                строго следуя стандартам и проводя тщательный отбор производителей.
-              </p>
-            </motion.div>
-
-            <motion.div
-              className="bg-white p-8 rounded-xl shadow-md text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center text-2xl text-accent mx-auto mb-4">
-                <FaHeart />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Здоровье и забота</h3>
-              <p className="text-gray-600">
-                Мы обеспечиваем нашим собакам отличные условия содержания,
-                сбалансированное питание и регулярный ветеринарный контроль.
-              </p>
-            </motion.div>
-
-            <motion.div
-              className="bg-white p-8 rounded-xl shadow-md text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center text-2xl text-accent mx-auto mb-4">
-                <FaUsers />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Поддержка владельцев</h3>
-              <p className="text-gray-600">
-                Мы сопровождаем наших щенков на протяжении всей их жизни,
-                предоставляя консультации и поддержку их новым владельцам.
-              </p>
-            </motion.div>
-          </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              <FeatureCard icon={<FaPaw />} title="Сохранение породы" description="Мы работаем над сохранением чистоты породы и её уникальных качеств, строго следуя стандартам и проводя тщательный отбор производителей." />
+              <FeatureCard icon={<FaHeart />} title="Здоровье и забота" description="Мы обеспечиваем нашим собакам отличные условия содержания, сбалансированное питание и регулярный ветеринарный контроль." />
+              <FeatureCard icon={<FaUsers />} title="Поддержка владельцев" description="Мы сопровождаем наших щенков на протяжении всей их жизни, предоставляя консультации и поддержку их новым владельцам." />
+            </div>
         </div>
       </section>
 
