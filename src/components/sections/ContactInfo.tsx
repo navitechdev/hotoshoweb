@@ -89,8 +89,6 @@ const ContactInfo: React.FC<ContactInfoProps> = ({ className = '' }) => {
                   aria-label={social.name}
                 >
                   {social.icon === 'vk' && <FaVk />}
-                  {social.icon === 'instagram' && <FaInstagram />}
-                  {social.icon === 'youtube' && <FaYoutube />}
                   {social.icon === 'telegram' && <FaTelegram />}
                 </motion.a>
               ))}
