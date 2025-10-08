@@ -48,10 +48,7 @@ const Footer: React.FC = () => {
   ];
 
   const socialLinks = [
-    { name: 'ВКонтакте', icon: <FaVk />, href: 'https://vk.com' },
-    { name: 'Instagram', icon: <FaInstagram />, href: 'https://instagram.com' },
-    { name: 'Facebook', icon: <FaFacebook />, href: 'https://facebook.com' },
-    { name: 'YouTube', icon: <FaYoutube />, href: 'https://youtube.com' },
+    { name: 'ВКонтакте', icon: <FaVk />, href: 'https://vk.com/hotosho_bmv' },
   ];
 
   return (
