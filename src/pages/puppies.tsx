@@ -5,30 +5,32 @@ import { FaPaw, FaSearch, FaCalendarAlt, FaVenus, FaMars } from 'react-icons/fa'
 
 // Components
 import Button from '../components/ui/Button';
+// Content Manager
+import { PuppyContent } from '../lib/contentManager';
+// Hooks
+import { usePuppies } from '../hooks/useContentData';
 
-// Mock data
-const availablePuppies = [
+// Mock data (резервные данные, если в админке ничего нет)
+const defaultPuppies: PuppyContent[] = [
   {
     id: 1,
     name: 'Буян',
     gender: 'male',
-    color: 'Черно-подпалый',
     birthDate: '15.05.2023',
     price: 'Договорная',
     available: true,
     image: '/images/puppy1.jpg',
-    parents: { father: 'Байкал', mother: 'Алтан' },
+    description: 'Черно-подпалый',
   },
   {
     id: 2,
     name: 'Дари',
     gender: 'female',
-    color: 'Рыжий',
     birthDate: '15.05.2023',
     price: 'Договорная',
     available: true,
     image: '/images/puppy2.jpg',
-    parents: { father: 'Байкал', mother: 'Алтан' },
+    description: 'Рыжий',
   },
 ];
 
@@ -42,10 +44,11 @@ const upcomingLitters = [
 ];
 
 const Puppies: React.FC = () => {
+  const puppies = usePuppies(defaultPuppies);
   const [activeTab, setActiveTab] = useState('available');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const filteredPuppies = availablePuppies.filter(puppy =>
+  const filteredPuppies = puppies.filter(puppy =>
     puppy.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -127,12 +130,14 @@ const Puppies: React.FC = () => {
                       </span>
                     </div>
                     <div className="text-sm text-gray-600 mb-4">
-                      <p>Окрас: {puppy.color}</p>
+                      {puppy.description && <p>{puppy.description}</p>}
                       <p>Дата рождения: {puppy.birthDate}</p>
-                      <p>Родители: {puppy.parents.father} и {puppy.parents.mother}</p>
+                      <p className="text-xs mt-1">Цена: {puppy.price}</p>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="font-medium text-gray-900">{puppy.price}</span>
+                      <span className={`text-sm font-medium ${puppy.available ? 'text-green-600' : 'text-red-600'}`}>
+                        {puppy.available ? 'Доступен' : 'Зарезервирован'}
+                      </span>
                       <Button as={Link} href={`/contact?puppy=${puppy.id}`} size="sm">
                         Забронировать
                       </Button>

@@ -5,6 +5,10 @@ import { FaFilter, FaSearch, FaVenus, FaMars } from 'react-icons/fa';
 
 // Components
 import Button from '../components/ui/Button';
+// Content Manager
+import { DogContent } from '../lib/contentManager';
+// Hooks
+import { useDogs } from '../hooks/useContentData';
 
 // Temporary DogCard component
 const DogCard = ({ name, title, image, gender, age }: { name: string; title: string; image: string; gender: string; age: string }) => (
@@ -42,17 +46,8 @@ const DogCard = ({ name, title, image, gender, age }: { name: string; title: str
 // Types
 type Gender = 'male' | 'female';
 
-interface Dog {
-  id: number;
-  name: string;
-  title: string;
-  image: string;
-  gender: Gender;
-  age: string;
-}
-
-// Mock data
-const dogs: Dog[] = [
+// Mock data (резервные данные, если в админке ничего нет) (резервные данные, если в админке ничего нет)
+const defaultDogs: DogContent[] = [
   {
     id: 1,
     name: 'Байкал',
@@ -80,6 +75,7 @@ const dogs: Dog[] = [
 ];
 
 const Dogs: React.FC = () => {
+  const dogs = useDogs(defaultDogs);
   const [filters, setFilters] = useState({
     gender: 'all',
     search: '',

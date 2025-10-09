@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Модель для изображений
+model Image {
+  id        String   @id @default(cuid())
+  url       String   @db.Text
+  alt       String
+  section   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([section])
+  @@map("images")
+}
+
+// Модель для текстового контента
+model TextContent {
+  id        String   @id @default(cuid())
+  text      String   @db.Text
+  section   String
+  type      String   // 'heading' | 'paragraph' | 'description'
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([section])
+  @@map("text_contents")
+}
+
+// Модель для собак
+model Dog {
+  id        Int      @id @default(autoincrement())
+  name      String
+  title     String
+  image     String   @db.Text // Base64 изображение
+  gender    String   // 'male' | 'female'
+  age       String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([gender])
+  @@map("dogs")
+}
+
+// Модель для щенков
+model Puppy {
+  id          Int      @id @default(autoincrement())
+  name        String
+  birthDate   String
+  image       String   @db.Text // Base64 изображение
+  gender      String   // 'male' | 'female'
+  price       String
+  available   Boolean  @default(true)
+  description String   @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([available])
+  @@index([gender])
+  @@map("puppies")
+}
+
+// Модель для пользователей админ-панели
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String   // Хешированный пароль
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}

@@ -9,16 +9,29 @@
     "start": "next start",
     "lint": "next lint",
     "export": "next build && next export",
-    "preview": "next build && next start"
+    "preview": "next build && next start",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@emailjs/browser": "^3.11.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@prisma/client": "^6.17.0",
     "@types/nodemailer": "^7.0.1",
+    "bcryptjs": "^3.0.2",
     "framer-motion": "^10.18.0",
+    "jose": "^6.1.0",
+    "jsonwebtoken": "^9.0.2",
     "next": "^15.5.2",
     "nodemailer": "^7.0.6",
+    "prisma": "^6.17.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-helmet-async": "^2.0.4",
@@ -30,6 +43,8 @@
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/typography": "^0.5.16",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20.19.13",
     "@types/react": "^18.3.24",
     "@types/react-dom": "^18.3.7",
@@ -42,6 +57,7 @@
     "eslint-plugin-react-refresh": "^0.4.4",
     "postcss": "^8.4.31",
     "tailwindcss": "^3.3.5",
+    "tsx": "^4.20.6",
     "typescript": "^5.9.2"
   }
 }
