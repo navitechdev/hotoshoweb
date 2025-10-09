@@ -1,11 +1,11 @@
-import { SignJWT, jwtVerify } from 'jose';
+import { SignJWT, jwtVerify, JWTPayload } from 'jose';
 import { cookies } from 'next/headers';
 
 const secret = new TextEncoder().encode(
   process.env.JWT_SECRET || 'your-secret-key-change-this-in-production'
 );
 
-export interface SessionData {
+export interface SessionData extends JWTPayload {
   userId: string;
   username: string;
   role: string;
@@ -26,7 +26,18 @@ export async function createToken(payload: SessionData): Promise<string> {
 export async function verifyToken(token: string): Promise<SessionData | null> {
   try {
     const { payload } = await jwtVerify(token, secret);
-    return payload as SessionData;
+
+    // Проверяем наличие необходимых полей
+    const hasUserId = typeof payload.userId === 'string';
+    const hasUsername = typeof payload.username === 'string';
+    const hasRole = typeof payload.role === 'string';
+    const isValidPayload = hasUserId && hasUsername && hasRole;
+
+    if (isValidPayload) {
+      return payload as SessionData;
+    }
+
+    return null;
   } catch (error) {
     console.error('Token verification failed:', error);
     return null;

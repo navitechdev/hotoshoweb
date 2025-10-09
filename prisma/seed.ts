@@ -6,18 +6,18 @@ import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
-async function main() {
-  console.log('🌱 Начинаем заполнение базы данных...');
-
-  // Очистка данных (осторожно!)
+// Функция очистки базы данных
+async function clearDatabase() {
   console.log('🗑️  Очистка существующих данных...');
   await prisma.puppy.deleteMany();
   await prisma.dog.deleteMany();
   await prisma.textContent.deleteMany();
   await prisma.image.deleteMany();
   await prisma.user.deleteMany();
+}
 
-  // Создание тестовых собак
+// Функция создания собак
+async function seedDogs() {
   console.log('🐕 Добавление собак...');
   const dogs = await Promise.all([
     prisma.dog.create({
@@ -49,8 +49,11 @@ async function main() {
     }),
   ]);
   console.log(`✅ Добавлено ${dogs.length} собак`);
+  return dogs;
+}
 
-  // Создание тестовых щенков
+// Функция создания щенков
+async function seedPuppies() {
   console.log('🐶 Добавление щенков...');
   const puppies = await Promise.all([
     prisma.puppy.create({
@@ -88,8 +91,11 @@ async function main() {
     }),
   ]);
   console.log(`✅ Добавлено ${puppies.length} щенков`);
+  return puppies;
+}
 
-  // Создание изображений
+// Функция создания изображений
+async function seedImages() {
   console.log('🖼️  Добавление изображений...');
   const images = await Promise.all([
     prisma.image.create({
@@ -115,8 +121,11 @@ async function main() {
     }),
   ]);
   console.log(`✅ Добавлено ${images.length} изображений`);
+  return images;
+}
 
-  // Создание текстового контента
+// Функция создания текстов
+async function seedTexts() {
   console.log('📝 Добавление текстов...');
   const texts = await Promise.all([
     prisma.textContent.create({
@@ -149,8 +158,11 @@ async function main() {
     }),
   ]);
   console.log(`✅ Добавлено ${texts.length} текстов`);
+  return texts;
+}
 
-  // Создание пользователя админки
+// Функция создания пользователя
+async function seedUser() {
   console.log('👤 Добавление пользователя...');
   const hashedPassword = await bcrypt.hash('admin123', 10);
   const user = await prisma.user.create({
@@ -161,6 +173,21 @@ async function main() {
     },
   });
   console.log(`✅ Создан пользователь: ${user.username}`);
+  return user;
+}
+
+async function main() {
+  console.log('🌱 Начинаем заполнение базы данных...');
+
+  // Очистка данных (осторожно!)
+  await clearDatabase();
+
+  // Создание данных
+  const dogs = await seedDogs();
+  const puppies = await seedPuppies();
+  const images = await seedImages();
+  const texts = await seedTexts();
+  await seedUser();
 
   console.log('\n✨ База данных успешно заполнена!');
   console.log('\n📊 Статистика:');
