@@ -5,6 +5,7 @@ import { FaPaw, FaSearch, FaCalendarAlt, FaVenus, FaMars } from 'react-icons/fa'
 
 // Components
 import Button from '../components/ui/Button';
+import ImageModal from '../components/ui/ImageModal';
 // Content Manager
 import { PuppyContent } from '../lib/contentManager';
 // Hooks
@@ -47,6 +48,15 @@ const Puppies: React.FC = () => {
   const puppies = usePuppies(defaultPuppies);
   const [activeTab, setActiveTab] = useState('available');
   const [searchTerm, setSearchTerm] = useState('');
+  const [modalImage, setModalImage] = useState<{ url: string; alt: string } | null>(null);
+
+  const handleImageClick = (imageUrl: string, puppyName: string) => {
+    setModalImage({ url: imageUrl, alt: puppyName });
+  };
+
+  const closeModal = () => {
+    setModalImage(null);
+  };
 
   const filteredPuppies = puppies.filter(puppy =>
     puppy.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -110,12 +120,21 @@ const Puppies: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
                 >
-                  <div className="h-64 overflow-hidden">
+                  <div 
+                    className="h-64 overflow-hidden cursor-pointer group relative"
+                    onClick={() => handleImageClick(puppy.image, puppy.name)}
+                  >
                     <img
                       src={puppy.image}
                       alt={puppy.name}
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     />
+                    {/* Подсказка при наведении */}
+                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
+                      <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-medium">
+                        🔍 Нажмите для увеличения
+                      </span>
+                    </div>
                   </div>
                   <div className="p-6">
                     <div className="flex justify-between items-start mb-2">
@@ -186,6 +205,14 @@ const Puppies: React.FC = () => {
           </Button>
         </div>
       </div>
+
+      {/* Модальное окно для просмотра изображения */}
+      <ImageModal
+        isOpen={modalImage !== null}
+        onClose={closeModal}
+        imageUrl={modalImage?.url || ''}
+        alt={modalImage?.alt || ''}
+      />
     </div>
   );
 };

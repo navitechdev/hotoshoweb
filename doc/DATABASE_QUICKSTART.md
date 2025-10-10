@@ -3,6 +3,7 @@
 ## 📝 Что создано
 
 ✅ **PostgreSQL база данных** с 5 таблицами:
+
 - `dogs` - информация о собаках
 - `puppies` - информация о щенках
 - `images` - изображения
@@ -10,6 +11,7 @@
 - `users` - пользователи админки
 
 ✅ **API Endpoints** для всех операций:
+
 - `/api/dogs` - CRUD для собак
 - `/api/puppies` - CRUD для щенков
 - `/api/images` - CRUD для изображений
@@ -23,7 +25,7 @@
 
 ### Шаг 1: Создайте бесплатную БД на Supabase
 
-1. Откройте https://supabase.com
+1. Откройте <https://supabase.com>
 2. Нажмите **"Start your project"**
 3. Создайте аккаунт (через GitHub)
 4. Создайте новый проект:
@@ -48,6 +50,7 @@ DATABASE_URL="ваша_строка_подключения_из_supabase"
 ```
 
 Пример:
+
 ```env
 DATABASE_URL="postgresql://postgres.xxxxxxxxxxxxx:[YOUR-PASSWORD]@aws-0-eu-central-1.pooler.supabase.com:6543/postgres"
 ```
@@ -61,6 +64,7 @@ npx prisma migrate dev --name init
 ```
 
 Эта команда:
+
 - ✅ Создаст все 5 таблиц
 - ✅ Настроит индексы
 - ✅ Сгенерирует Prisma Client
@@ -73,7 +77,7 @@ npx prisma migrate dev --name init
 npx prisma studio
 ```
 
-Откроется в браузере: http://localhost:5555
+Откроется в браузере: <http://localhost:5555>
 
 ---
 
@@ -136,6 +140,7 @@ fetch('http://localhost:3000/api/puppies', {
 Замените LocalStorage на API вызовы:
 
 **Было:**
+
 ```typescript
 import { addDog, getDogs } from '@/lib/contentManager';
 
@@ -143,6 +148,7 @@ const dogs = getDogs();
 ```
 
 **Стало:**
+
 ```typescript
 const [dogs, setDogs] = useState([]);
 
@@ -200,18 +206,18 @@ export function middleware(request: NextRequest) {
   // Защищаем API endpoints
   if (request.nextUrl.pathname.startsWith('/api/')) {
     const authHeader = request.headers.get('authorization');
-    
+
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }
       );
     }
-    
+
     // Проверка токена
     // ...
   }
-  
+
   return NextResponse.next();
 }
 
@@ -240,6 +246,7 @@ export const config = {
 ### Проблема: "Can't reach database server"
 
 **Решение:**
+
 1. Проверьте DATABASE_URL в .env
 2. Убедитесь, что база данных запущена
 3. Проверьте интернет соединение (для облачной БД)
@@ -247,6 +254,7 @@ export const config = {
 ### Проблема: "Prisma Client not found"
 
 **Решение:**
+
 ```bash
 npx prisma generate
 ```
@@ -254,6 +262,7 @@ npx prisma generate
 ### Проблема: "Migration failed"
 
 **Решение:**
+
 ```bash
 npx prisma migrate reset
 npx prisma migrate dev --name init
@@ -267,5 +276,5 @@ npx prisma migrate dev --name init
 
 ---
 
-**Дата:** 9 октября 2025 г.  
+**Дата:** 9 октября 2025 г.
 **Статус:** ✅ Готово к использованию

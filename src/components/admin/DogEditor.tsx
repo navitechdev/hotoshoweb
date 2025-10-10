@@ -30,9 +30,9 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
     reader.onloadend = () => {
       const result = reader.result as string;
       if (isEdit && dogId !== undefined) {
-        setEditForm({ ...editForm, image: result });
+        setEditForm(prev => ({ ...prev, image: result }));
       } else {
-        setNewDog({ ...newDog, image: result });
+        setNewDog(prev => ({ ...prev, image: result }));
       }
     };
     reader.readAsDataURL(file);
@@ -100,7 +100,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                 id="dog-name"
                 type="text"
                 value={newDog.name || ''}
-                onChange={(e) => setNewDog({ ...newDog, name: e.target.value })}
+                onChange={(e) => setNewDog(prev => ({ ...prev, name: e.target.value }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                 placeholder="Имя собаки"
               />
@@ -113,7 +113,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                 id="dog-age"
                 type="text"
                 value={newDog.age || ''}
-                onChange={(e) => setNewDog({ ...newDog, age: e.target.value })}
+                onChange={(e) => setNewDog(prev => ({ ...prev, age: e.target.value }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                 placeholder="2 года"
               />
@@ -125,7 +125,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
               <select
                 id="dog-gender"
                 value={newDog.gender || 'male'}
-                onChange={(e) => setNewDog({ ...newDog, gender: e.target.value as any })}
+                onChange={(e) => setNewDog(prev => ({ ...prev, gender: e.target.value as any }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg"
               >
                 <option value="male">Кобель</option>
@@ -140,7 +140,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                 id="dog-title"
                 type="text"
                 value={newDog.title || ''}
-                onChange={(e) => setNewDog({ ...newDog, title: e.target.value })}
+                onChange={(e) => setNewDog(prev => ({ ...prev, title: e.target.value }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                 placeholder="Чемпион..."
               />
@@ -170,7 +170,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                     id="dog-image"
                     type="text"
                     value={newDog.image || ''}
-                    onChange={(e) => setNewDog({ ...newDog, image: e.target.value })}
+                    onChange={(e) => setNewDog(prev => ({ ...prev, image: e.target.value }))}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                     placeholder="/images/dog1.jpg"
                   />
@@ -210,7 +210,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                       id={`edit-name-${dog.id}`}
                       type="text"
                       value={editForm.name || ''}
-                      onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                      onChange={(e) => setEditForm(prev => ({ ...prev, name: e.target.value }))}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                     />
                   </div>
@@ -222,7 +222,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                       id={`edit-age-${dog.id}`}
                       type="text"
                       value={editForm.age || ''}
-                      onChange={(e) => setEditForm({ ...editForm, age: e.target.value })}
+                      onChange={(e) => setEditForm(prev => ({ ...prev, age: e.target.value }))}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                     />
                   </div>
@@ -233,7 +233,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                     <select
                       id={`edit-gender-${dog.id}`}
                       value={editForm.gender || 'male'}
-                      onChange={(e) => setEditForm({ ...editForm, gender: e.target.value as any })}
+                      onChange={(e) => setEditForm(prev => ({ ...prev, gender: e.target.value as any }))}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                     >
                       <option value="male">Кобель</option>
@@ -248,7 +248,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                       id={`edit-title-${dog.id}`}
                       type="text"
                       value={editForm.title || ''}
-                      onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
+                      onChange={(e) => setEditForm(prev => ({ ...prev, title: e.target.value }))}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                     />
                   </div>
@@ -277,7 +277,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                           id={`edit-image-${dog.id}`}
                           type="text"
                           value={editForm.image || ''}
-                          onChange={(e) => setEditForm({ ...editForm, image: e.target.value })}
+                          onChange={(e) => setEditForm(prev => ({ ...prev, image: e.target.value }))}
                           className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                         />
                       </div>
