@@ -11,9 +11,9 @@ import type { StaticImageData } from 'next/image';
 // Images
 import Image from 'next/image';
 import heroImage from '../../public/images/hero-bg.jpg';
-import dog1 from '../../public/images/dog1.jpg';
-import dog2 from '../../public/images/dog2.jpg';
-import dog3 from '../../public/images/dog3.jpg';
+import dog1 from '../../public/images/labrima.jpg';
+import dog2 from '../../public/images/gohon.jpg';
+import dog3 from '../../public/images/darja.jpg';
 import puppy2 from '../../public/images/puppy2.jpg';
 
 type Gender = 'male' | 'female';
@@ -40,26 +40,26 @@ const Home: React.FC = () => {
   }> = [
     {
       id: 1,
-      name: 'Байкал',
-      title: 'Чемпион России',
+      name: 'ДРБ Лабримэ',
+      title: 'Чемпион России , Чемпион Евразии, Победитель выставки Россия, Чемпион РКФ, Чемпион НКП',
       image: dog1,
-      gender: 'male',
-      age: '3 года'
+      gender: 'female',
+      age: '10 лет'
     },
     {
       id: 2,
-      name: 'Алтай',
-      title: 'Юный чемпион',
+      name: 'ДРБ Гохон-Сэнхэ',
+      title: 'Чемпионка мира 2016 года',
       image: dog2,
-      gender: 'male',
-      age: '1.5 года'
+      gender: 'female',
+      age: '10 лет'
     },
     {
       id: 3,
-      name: 'Тайга',
-      title: 'Чемпионка породы',
+      name: 'ДРБ Даржа',
+      title: 'Чемпион России, Чемпион РКФ',
       image: dog3,
-      gender: 'female',
+      gender: 'male',
       age: '2 года'
     }
   ];
@@ -165,7 +165,6 @@ const Home: React.FC = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <DogCard
-                  id={dog.id}
                   name={dog.name}
                   title={dog.title}
                   image={dog.image}

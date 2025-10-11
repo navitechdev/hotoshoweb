@@ -21,13 +21,13 @@ export const demoContent = {
     },
     {
       id: "img_dog_1",
-      url: "/images/dog1.jpg",
+      url: "/images/labrima.jpg",
       alt: "Производитель питомника",
       section: "dogs"
     },
     {
       id: "img_dog_2",
-      url: "/images/dog2.jpg",
+      url: "/images/gohon.jpg",
       alt: "Производитель питомника",
       section: "dogs"
     },
@@ -85,11 +85,11 @@ export const demoContent = {
   dogs: [
     {
       id: 1,
-      name: "Байкал",
+      name: " ДРБ Лабримэ",
       age: "5 лет",
       gender: "male",
       title: "Чемпион России 2023",
-      image: "/images/dog1.jpg"
+      image: "/images/labrima.jpg"
     },
     {
       id: 2,
@@ -97,7 +97,7 @@ export const demoContent = {
       age: "4 года",
       gender: "female",
       title: "Чемпион породы 2022",
-      image: "/images/dog2.jpg"
+      image: "/images/gohon.jpg"
     },
     {
       id: 3,
@@ -105,7 +105,7 @@ export const demoContent = {
       age: "6 лет",
       gender: "male",
       title: "Гранд Чемпион",
-      image: "/images/dog3.jpg"
+      image: "/images/darja.jpg"
     }
   ],
   puppies: [

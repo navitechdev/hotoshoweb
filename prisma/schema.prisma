@@ -72,6 +72,26 @@ model Puppy {
   @@map("puppies")
 }
 
+// Модель для секций контента на страницах
+model Section {
+  id          String   @id @default(cuid())
+  page        String   // 'home' | 'about' | 'breed' | 'contact'
+  sectionType String   // 'hero' | 'feature' | 'stat' | 'care-tip' | 'characteristic' | 'team-member' | 'contact-info'
+  title       String
+  subtitle    String?  @db.Text
+  description String?  @db.Text
+  content     String?  @db.Text // JSON для сложных данных
+  image       String?  @db.Text // Base64 изображение
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([page])
+  @@index([sectionType])
+  @@index([order])
+  @@map("sections")
+}
+
 // Модель для пользователей админ-панели
 model User {
   id        String   @id @default(cuid())

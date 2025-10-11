@@ -302,7 +302,7 @@ const handleAdd = async () => {
 ```typescript
 POST /api/dogs
 {
-  "name": "Байкал",
+  "name": " ДРБ Лабримэ",
   "title": "Чемпион",
   "image": "data:image/jpeg;base64,...",
   "gender": "male",
@@ -315,7 +315,7 @@ POST /api/dogs
 PUT /api/dogs
 {
   "id": 1,
-  "name": "Байкал Обновлённый",
+  "name": " ДРБ Лабримэ Обновлённый",
   "title": "Гранд Чемпион",
   ...
 }

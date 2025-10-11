@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { motion } from 'framer-motion';
-import { FaImages, FaFont, FaDog, FaPaw, FaSignOutAlt } from 'react-icons/fa';
+import { FaImages, FaFont, FaDog, FaPaw, FaSignOutAlt, FaLayerGroup } from 'react-icons/fa';
 import Button from '../../components/ui/Button';
 import ImageEditor from '../../components/admin/ImageEditorNew';
 import TextEditor from '../../components/admin/TextEditorNew';
 import DogEditor from '../../components/admin/DogEditorNew';
 import PuppyEditor from '../../components/admin/PuppyEditorNew';
+import SectionEditor, { Section } from '../../components/admin/SectionEditor';
 
 interface Dog {
   id: number;
@@ -45,11 +46,12 @@ const AdminPanel: React.FC = () => {
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'images' | 'texts' | 'dogs' | 'puppies'>('dogs');
+  const [activeTab, setActiveTab] = useState<'sections' | 'images' | 'texts' | 'dogs' | 'puppies'>('sections');
   const [dogs, setDogs] = useState<Dog[]>([]);
   const [puppies, setPuppies] = useState<Puppy[]>([]);
   const [images, setImages] = useState<Image[]>([]);
   const [texts, setTexts] = useState<TextContent[]>([]);
+  const [sections, setSections] = useState<Section[]>([]);
 
   useEffect(() => {
     checkAuth();
@@ -59,7 +61,7 @@ const AdminPanel: React.FC = () => {
     try {
       const response = await fetch('/api/auth/session');
       const data = await response.json();
-      
+
       if (data.success && data.authenticated) {
         setIsAuthenticated(true);
         loadAllData();
@@ -76,58 +78,61 @@ const AdminPanel: React.FC = () => {
 
   const loadAllData = async () => {
     await Promise.all([
-      loadDogs(),
-      loadPuppies(),
-      loadImages(),
-      loadTexts()
+      loadData('/api/dogs', setDogs),
+      loadData('/api/puppies', setPuppies),
+      loadData('/api/images', setImages),
+      loadData('/api/texts', setTexts),
+      loadData('/api/sections', setSections)
     ]);
   };
 
-  const loadDogs = async () => {
+  // Универсальная функция загрузки данных
+  const loadData = async <T,>(endpoint: string, setter: React.Dispatch<React.SetStateAction<T[]>>) => {
     try {
-      const response = await fetch('/api/dogs');
+      const response = await fetch(endpoint);
       const data = await response.json();
       if (data.success) {
-        setDogs(data.data);
+        setter(data.data);
       }
     } catch (error) {
-      console.error('Error loading dogs:', error);
+      console.error(`Error loading data from ${endpoint}:`, error);
     }
   };
 
-  const loadPuppies = async () => {
-    try {
-      const response = await fetch('/api/puppies');
-      const data = await response.json();
-      if (data.success) {
-        setPuppies(data.data);
-      }
-    } catch (error) {
-      console.error('Error loading puppies:', error);
-    }
-  };
+  // Функции-обертки для обратной совместимости
+  const loadDogs = () => loadData('/api/dogs', setDogs);
+  const loadPuppies = () => loadData('/api/puppies', setPuppies);
+  const loadImages = () => loadData('/api/images', setImages);
+  const loadTexts = () => loadData('/api/texts', setTexts);
+  const loadSections = () => loadData('/api/sections', setSections);
 
-  const loadImages = async () => {
+  const handleUpdateSections = async (updatedSections: Section[]) => {
+    // Сохраняем все секции через API
     try {
-      const response = await fetch('/api/images');
-      const data = await response.json();
-      if (data.success) {
-        setImages(data.data);
+      // Удаляем все секции и создаем заново (упрощенный подход)
+      for (const section of updatedSections) {
+        if (section.id.startsWith('section_')) {
+          // Новая секция
+          await fetch('/api/sections', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(section),
+          });
+        } else {
+          // Обновление существующей
+          await fetch('/api/sections', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(section),
+          });
+        }
       }
+      
+      // Перезагружаем данные
+      await loadSections();
     } catch (error) {
-      console.error('Error loading images:', error);
-    }
-  };
-
-  const loadTexts = async () => {
-    try {
-      const response = await fetch('/api/texts');
-      const data = await response.json();
-      if (data.success) {
-        setTexts(data.data);
-      }
-    } catch (error) {
-      console.error('Error loading texts:', error);
+      console.error('Error updating sections:', error);
+      alert('Ошибка при сохранении секций');
     }
   };
 
@@ -156,6 +161,7 @@ const AdminPanel: React.FC = () => {
   }
 
   const tabs = [
+    { id: 'sections' as const, label: 'Секции страниц', icon: FaLayerGroup },
     { id: 'images' as const, label: 'Изображения', icon: FaImages },
     { id: 'texts' as const, label: 'Тексты', icon: FaFont },
     { id: 'dogs' as const, label: 'Собаки', icon: FaDog },
@@ -212,6 +218,12 @@ const AdminPanel: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
         >
+          {activeTab === 'sections' && (
+            <SectionEditor
+              sections={sections}
+              onUpdate={handleUpdateSections}
+            />
+          )}
           {activeTab === 'images' && (
             <ImageEditor
               images={images}

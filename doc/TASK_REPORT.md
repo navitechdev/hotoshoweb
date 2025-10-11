@@ -107,7 +107,7 @@ const handleImageUpload = (e, isEdit, dogId) => {
 
 ### Хранение
 - **Файлы:** `data:image/jpeg;base64,...` (Base64)
-- **URL:** `/images/dog1.jpg` (строка)
+- **URL:** `/images/labrima.jpg` (строка)
 
 ---
 

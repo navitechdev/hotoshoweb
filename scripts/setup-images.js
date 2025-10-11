@@ -25,15 +25,15 @@ const sampleImages = [
   },
   {
     url: 'https://images.unsplash.com/photo-1518020382112-a48118f8b1a3?w=800&q=80',
-    filename: 'dog1.jpg'
+    filename: 'labrima.jpg'
   },
   {
     url: 'https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=800&q=80',
-    filename: 'dog2.jpg'
+    filename: 'gohon.jpg'
   },
   {
     url: 'https://images.unsplash.com/photo-1544568100-847a948585b9?w=800&q=80',
-    filename: 'dog3.jpg'
+    filename: 'darja.jpg'
   },
   {
     url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80',

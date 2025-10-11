@@ -74,7 +74,7 @@ const handleImageUpload = (e, isEdit, dogId) => {
 ┌─────────────────────────────────┐
 │ URL изображения *               │
 │ ┌─────────────────────────────┐ │
-│ │ /images/dog1.jpg            │ │
+│ │ /images/labrima.jpg            │ │
 │ └─────────────────────────────┘ │
 └─────────────────────────────────┘
 ```
@@ -91,7 +91,7 @@ const handleImageUpload = (e, isEdit, dogId) => {
 │                                 │
 │ Или введите URL                 │
 │ ┌─────────────────────────────┐ │
-│ │ /images/dog1.jpg            │ │
+│ │ /images/labrima.jpg            │ │
 │ └─────────────────────────────┘ │
 │                                 │
 │ ┌─────────────────────────────┐ │
@@ -106,7 +106,7 @@ const handleImageUpload = (e, isEdit, dogId) => {
 
 ### Формат сохранения
 - **Загруженные файлы:** Base64 (data:image/jpeg;base64,...)
-- **URL:** Обычная строка (/images/dog1.jpg)
+- **URL:** Обычная строка (/images/labrima.jpg)
 
 ### Использование FileReader API
 ```javascript

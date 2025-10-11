@@ -88,7 +88,7 @@ await fetch('/api/auth/logout', { method: 'POST' });
 const response = await fetch('/api/dogs');
 const { success, data } = await response.json();
 
-console.log(data); // [{ id: 1, name: "Байкал", ... }, ...]
+console.log(data); // [{ id: 1, name: " ДРБ Лабримэ", ... }, ...]
 ```
 
 #### Получить всех щенков

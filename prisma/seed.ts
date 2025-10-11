@@ -13,6 +13,7 @@ async function clearDatabase() {
   await prisma.dog.deleteMany();
   await prisma.textContent.deleteMany();
   await prisma.image.deleteMany();
+  await prisma.section.deleteMany();
   await prisma.user.deleteMany();
 }
 
@@ -22,9 +23,9 @@ async function seedDogs() {
   const dogs = await Promise.all([
     prisma.dog.create({
       data: {
-        name: 'Байкал',
+        name: ' ДРБ Лабримэ',
         title: 'Чемпион России 2024',
-        image: '/images/dog1.jpg',
+        image: '/images/labrima.jpg',
         gender: 'male',
         age: '4 года',
       },
@@ -33,7 +34,7 @@ async function seedDogs() {
       data: {
         name: 'Сибирь',
         title: 'Гранд Чемпион',
-        image: '/images/dog2.jpg',
+        image: '/images/gohon.jpg',
         gender: 'female',
         age: '5 лет',
       },
@@ -42,7 +43,7 @@ async function seedDogs() {
       data: {
         name: 'Буран',
         title: 'Юный Чемпион',
-        image: '/images/dog3.jpg',
+        image: '/images/darja.jpg',
         gender: 'male',
         age: '2 года',
       },
@@ -80,7 +81,7 @@ async function seedPuppies() {
     }),
     prisma.puppy.create({
       data: {
-        name: 'Алтай',
+        name: 'ДРБ Гохон-Сэнхэ',
         birthDate: '2024-12-20',
         image: '/images/puppy1.jpg',
         gender: 'male',
@@ -161,6 +162,150 @@ async function seedTexts() {
   return texts;
 }
 
+// Функция создания секций
+async function seedSections() {
+  console.log('📄 Добавление секций...');
+  const sections = await Promise.all([
+    // HOME PAGE - Hero Section
+    prisma.section.create({
+      data: {
+        page: 'home',
+        sectionType: 'hero',
+        title: 'Хотошо - гордость Бурятии',
+        subtitle: 'Сохранение и развитие аборигенной породы с любовью и заботой',
+        description: 'Профессиональное разведение бурят-монгольских волкодавов',
+        image: '/images/hero-bg.jpg',
+        order: 0,
+      },
+    }),
+    // HOME PAGE - Features
+    prisma.section.create({
+      data: {
+        page: 'home',
+        sectionType: 'feature',
+        title: 'Чистокровные щенки',
+        description: 'Все наши собаки имеют документы РКФ и происходят от титулованных производителей.',
+        content: JSON.stringify({ icon: 'FaPaw' }),
+        order: 1,
+      },
+    }),
+    prisma.section.create({
+      data: {
+        page: 'home',
+        sectionType: 'feature',
+        title: 'Забота о здоровье',
+        description: 'Все щенки проходят ветеринарный контроль, вакцинацию и дегельминтизацию.',
+        content: JSON.stringify({ icon: 'FaHeart' }),
+        order: 2,
+      },
+    }),
+    prisma.section.create({
+      data: {
+        page: 'home',
+        sectionType: 'feature',
+        title: 'Пожизненная поддержка',
+        description: 'Мы всегда на связи с нашими покупателями и готовы помочь советом в любое время.',
+        content: JSON.stringify({ icon: 'FaShieldAlt' }),
+        order: 3,
+      },
+    }),
+    // ABOUT PAGE - Hero
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'hero',
+        title: 'О нашем питомнике',
+        subtitle: 'Сохранение и развитие породы Хотошо/Бурятская собака с любовью и профессионализмом',
+        image: '/images/about.jpg',
+        order: 0,
+      },
+    }),
+    // ABOUT PAGE - Stats
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'stat',
+        title: '10+',
+        subtitle: 'Лет опыта',
+        content: JSON.stringify({ icon: 'FaAward' }),
+        order: 1,
+      },
+    }),
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'stat',
+        title: '50+',
+        subtitle: 'Выпущенных щенков',
+        content: JSON.stringify({ icon: 'FaPaw' }),
+        order: 2,
+      },
+    }),
+    // BREED PAGE - Hero
+    prisma.section.create({
+      data: {
+        page: 'breed',
+        sectionType: 'hero',
+        title: 'Хотошо/Бурятская собака',
+        subtitle: 'Древняя аборигенная порода собак, верный друг и надежный защитник',
+        order: 0,
+      },
+    }),
+    // BREED PAGE - Characteristics
+    prisma.section.create({
+      data: {
+        page: 'breed',
+        sectionType: 'characteristic',
+        title: 'Рост',
+        description: '65-75 см (кобели), 60-70 см (суки)',
+        order: 1,
+      },
+    }),
+    prisma.section.create({
+      data: {
+        page: 'breed',
+        sectionType: 'characteristic',
+        title: 'Вес',
+        description: '45-70 кг',
+        order: 2,
+      },
+    }),
+    // CONTACT PAGE - Hero
+    prisma.section.create({
+      data: {
+        page: 'contact',
+        sectionType: 'hero',
+        title: 'Свяжитесь с нами',
+        subtitle: 'У вас есть вопросы о наших собаках или хотите узнать больше о породе? Мы будем рады помочь!',
+        order: 0,
+      },
+    }),
+    // CONTACT PAGE - Contact Info
+    prisma.section.create({
+      data: {
+        page: 'contact',
+        sectionType: 'contact-info',
+        title: 'Телефон',
+        description: '+7 (123) 456-78-90',
+        content: JSON.stringify({ type: 'phone' }),
+        order: 1,
+      },
+    }),
+    prisma.section.create({
+      data: {
+        page: 'contact',
+        sectionType: 'contact-info',
+        title: 'Email',
+        description: 'info@nasledie-buryatii.ru',
+        content: JSON.stringify({ type: 'email' }),
+        order: 2,
+      },
+    }),
+  ]);
+  console.log(`✅ Добавлено ${sections.length} секций`);
+  return sections;
+}
+
 // Функция создания пользователя
 async function seedUser() {
   console.log('👤 Добавление пользователя...');
@@ -187,6 +332,7 @@ async function main() {
   const puppies = await seedPuppies();
   const images = await seedImages();
   const texts = await seedTexts();
+  const sections = await seedSections();
   await seedUser();
 
   console.log('\n✨ База данных успешно заполнена!');
@@ -195,6 +341,7 @@ async function main() {
   console.log(`   Щенков: ${puppies.length}`);
   console.log(`   Изображений: ${images.length}`);
   console.log(`   Текстов: ${texts.length}`);
+  console.log(`   Секций: ${sections.length}`);
   console.log(`   Пользователей: 1`);
 }
 

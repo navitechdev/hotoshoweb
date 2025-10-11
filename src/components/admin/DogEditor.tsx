@@ -172,7 +172,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                     value={newDog.image || ''}
                     onChange={(e) => setNewDog(prev => ({ ...prev, image: e.target.value }))}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-                    placeholder="/images/dog1.jpg"
+                    placeholder="/images/labrima.jpg"
                   />
                 </div>
                 {newDog.image && (
