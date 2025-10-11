@@ -4,7 +4,7 @@ import { FaPlus, FaEdit, FaTrash, FaSave, FaTimes } from 'react-icons/fa';
 export interface Section {
   id: string;
   page: string; // 'home' | 'about' | 'breed' | 'contact'
-  sectionType: string; // 'hero' | 'feature' | 'stat' | 'care-tip' | 'characteristic' | 'team-member' | 'contact-info'
+  sectionType: string; // 'hero' | 'feature' | 'stat' | 'story' | 'care-tip' | 'characteristic' | 'team-member' | 'contact-info'
   title: string;
   subtitle?: string;
   description?: string;
@@ -33,6 +33,7 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
     'hero',
     'feature',
     'stat',
+    'story',
     'care-tip',
     'characteristic',
     'team-member',

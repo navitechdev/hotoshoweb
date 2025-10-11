@@ -10,6 +10,7 @@
     "lint": "next lint",
     "export": "next build && next export",
     "preview": "next build && next start",
+    "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
@@ -41,6 +42,7 @@
     "swiper": "^10.2.0"
   },
   "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.13.5",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/typography": "^0.5.16",
     "@types/bcryptjs": "^2.4.6",

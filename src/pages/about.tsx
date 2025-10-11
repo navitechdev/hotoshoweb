@@ -12,8 +12,8 @@ import CTASection from '../components/sections/CTASection';
 
 // Images - using require for static imports to support blurDataURL
 const aboutHero = require('../../public/images/about.jpg');
-const team1 = require('../../public/images/marat.jpg');
-const team2 = require('../../public/images/team2.jpg');
+const team1 = require('../../public/images/team2.jpg');
+const team2 = require('../../public/images/marat.jpg');
 
 const About: React.FC = () => {
   const teamMembers = [
@@ -33,7 +33,7 @@ const About: React.FC = () => {
       id: 2,
       name: ' Сабиков Марат Файзуллаевич',
       role: 'Главный ветеринар',
-      bio: 'Ветеринарный врач с 10-летним опытом работы с крупными породами собак.',
+      bio: 'Ветеринарный врач, хирург-травматолог, рентгенолог, ротолог',
       image: team2,
       social: {
         instagram: '#',
@@ -80,7 +80,7 @@ const About: React.FC = () => {
                 <Button as={Link} href="/contact" variant="primary" className="mt-8">
                   Связаться с нами
                 </Button>
-              <Button as={Link} to="/puppies" variant="outline" size="lg" className="border-white text-white hover:bg-white/10">
+              <Button as={Link} href="/puppies" variant="outline" size="lg" className="border-white text-white hover:bg-white/10">
                 Наши щенки
               </Button>
             </div>
@@ -119,7 +119,7 @@ const About: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <Button as={Link} to="/breed" variant="outline">
+              <Button as={Link} href="/breed" variant="outline">
                 Узнать о породе
               </Button>
             </motion.div>
@@ -222,7 +222,7 @@ const About: React.FC = () => {
               Свяжитесь с нами, чтобы задать вопросы или записаться на встречу с нашими собаками
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Button as={Link} to="/contact" size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+              <Button as={Link} href="/contact" size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
                 Написать нам
               </Button>
               <Button as="a" href="tel:+71234567890" size="lg" className="bg-white text-primary hover:bg-gray-100">

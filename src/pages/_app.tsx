@@ -4,11 +4,11 @@ import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
-import '../index.css';
+import '@/index.css';
 
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter();
-  
+
   return (
     <>
       <Head>

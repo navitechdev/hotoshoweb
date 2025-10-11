@@ -241,6 +241,111 @@ async function seedSections() {
         order: 2,
       },
     }),
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'stat',
+        title: '100%',
+        subtitle: 'Довольных клиентов',
+        content: JSON.stringify({ icon: 'FaHeart' }),
+        order: 3,
+      },
+    }),
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'stat',
+        title: '15+',
+        subtitle: 'Чемпионов',
+        content: JSON.stringify({ icon: 'FaShieldAlt' }),
+        order: 4,
+      },
+    }),
+    // ABOUT PAGE - Story
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'story',
+        title: 'Наша история',
+        description: 'Питомник «Наследие Бурятии» был основан в 2010 году с целью сохранения и популяризации аборигенной породы Хотошо/Бурятская собака.',
+        content: JSON.stringify({
+          paragraphs: [
+            'Начав с пары собак, сегодня мы гордимся тем, что являемся одним из ведущих питомников по разведению этой удивительной породы.',
+            'Наш питомник зарегистрирован в Российской Кинологической Федерации (РКФ) и Международной Кинологической Федерации (FCI). Мы строго следуем стандартам породы и уделяем особое внимание здоровью, психике и рабочим качествам наших собак.'
+          ]
+        }),
+        image: '/images/about.jpg',
+        order: 5,
+      },
+    }),
+    // ABOUT PAGE - Mission
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'feature',
+        title: 'Сохранение породы',
+        description: 'Мы работаем над сохранением чистоты породы и её уникальных качеств, строго следуя стандартам и проводя тщательный отбор производителей.',
+        content: JSON.stringify({ icon: 'FaPaw' }),
+        order: 6,
+      },
+    }),
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'feature',
+        title: 'Здоровье и забота',
+        description: 'Мы обеспечиваем нашим собакам отличные условия содержания, сбалансированное питание и регулярный ветеринарный контроль.',
+        content: JSON.stringify({ icon: 'FaHeart' }),
+        order: 7,
+      },
+    }),
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'feature',
+        title: 'Поддержка владельцев',
+        description: 'Мы сопровождаем наших щенков на протяжении всей их жизни, предоставляя консультации и поддержку их новым владельцам.',
+        content: JSON.stringify({ icon: 'FaUsers' }),
+        order: 8,
+      },
+    }),
+    // ABOUT PAGE - Team Members
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'team-member',
+        title: 'Никонова Инесса Владимировна',
+        subtitle: 'Основатель питомника',
+        description: 'Кинолог с 15-летним стажем, эксперт по породе бурят-монгольский волкодав.',
+        image: '/images/marat.jpg',
+        content: JSON.stringify({
+          social: {
+            instagram: '#',
+            vk: '#',
+            email: 'olga@n-buryatii.ru'
+          }
+        }),
+        order: 9,
+      },
+    }),
+    prisma.section.create({
+      data: {
+        page: 'about',
+        sectionType: 'team-member',
+        title: 'Сабиков Марат Файзуллаевич',
+        subtitle: 'Главный ветеринар',
+        description: 'Ветеринарный врач, хирург-травматолог, рентгенолог, стоматолог',
+        image: '/images/team2.jpg',
+        content: JSON.stringify({
+          social: {
+            instagram: '#',
+            vk: '#',
+            email: 'alex@n-buryatii.ru'
+          }
+        }),
+        order: 10,
+      },
+    }),
     // BREED PAGE - Hero
     prisma.section.create({
       data: {

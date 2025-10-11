@@ -1,25 +1,52 @@
 # Наследие Бурятии - Питомник Хотошо/Бурятская собака
 
-Современный веб-сайт питомника Хотошо/Бурятская собака.
+Современный веб-сайт питомника Хотошо/Бурятская собака с CMS-системой для управления контентом.
 
 ## 🚀 Технологии
 
-- Next.js 13 с App Router
-- TypeScript
-- Tailwind CSS
-- Framer Motion для анимаций
-- React Hook Form для форм
-- Nodemailer для отправки писем
+- **Frontend:** Next.js 15.5.2 (Pages Router)
+- **Backend:** Next.js API Routes
+- **Database:** PostgreSQL с Prisma ORM
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion
+- **Icons:** React Icons
+- **Email:** Nodemailer
+- **Auth:** JWT (JSON Web Tokens)
+- **Image Optimization:** Next/Image
+- **TypeScript:** Полная типизация
 
-## 🚀 Развертывание
+## 📦 Возможности
 
-### Требования
+- ✅ Адаптивный дизайн (мобильные, планшеты, десктоп)
+- ✅ Админ-панель для управления контентом
+- ✅ База данных с Prisma ORM
+- ✅ Форма обратной связи с отправкой email
+- ✅ Модальные окна для просмотра изображений
+- ✅ SEO оптимизация
+- ✅ Анимации и переходы
+- ✅ Карточки собак и щенков
+- ✅ Секции: О питомнике, Порода, Контакты
 
-- Node.js 18.17 или новее
-- npm или yarn
-- Аккаунт на [Vercel](https://vercel.com)
+## 🎯 Быстрый старт деплоя
 
-### Развертывание на Vercel
+### Вариант 1: Netlify (Рекомендуется)
+
+```bash
+# 1. Клонируйте репозиторий
+git clone <ваш-репозиторий-url>
+cd sait
+
+# 2. Установите зависимости
+npm install
+
+# 3. Следуйте инструкциям в документации
+```
+
+📖 **[QUICK_DEPLOY.md](./QUICK_DEPLOY.md)** - Быстрый деплой за 5 минут  
+📚 **[NETLIFY_DEPLOY.md](./NETLIFY_DEPLOY.md)** - Полная документация  
+🔐 **[ENVIRONMENT_VARIABLES.md](./ENVIRONMENT_VARIABLES.md)** - Переменные окружения
+
+### Вариант 2: Vercel
 
 1. **Подготовка репозитория**
 
