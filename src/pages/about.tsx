@@ -12,7 +12,7 @@ import CTASection from '../components/sections/CTASection';
 
 // Images - using require for static imports to support blurDataURL
 const aboutHero = require('../../public/images/about.jpg');
-const team1 = require('../../public/images/team1.jpg');
+const team1 = require('../../public/images/marat.jpg');
 const team2 = require('../../public/images/team2.jpg');
 
 const About: React.FC = () => {
@@ -31,7 +31,7 @@ const About: React.FC = () => {
     },
     {
       id: 2,
-      name: 'Алексей Петров',
+      name: ' Сабиков Марат Файзуллаевич',
       role: 'Главный ветеринар',
       bio: 'Ветеринарный врач с 10-летним опытом работы с крупными породами собак.',
       image: team2,
