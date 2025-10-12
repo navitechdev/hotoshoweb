@@ -316,7 +316,7 @@ async function seedSections() {
         sectionType: 'team-member',
         title: 'Никонова Инесса Владимировна',
         subtitle: 'Основатель питомника',
-        description: 'Кинолог с 15-летним стажем, эксперт по породе бурят-монгольский волкодав.',
+        description: 'Кинолог с 15-летним стажем, эксперт по породеХотошо/Бурятская собака.',
         image: '/images/marat.jpg',
         content: JSON.stringify({
           social: {

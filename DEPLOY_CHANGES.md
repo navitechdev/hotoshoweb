@@ -3,6 +3,7 @@
 ## ✅ Выполненные обновления
 
 ### 1. Конфигурация Netlify (`netlify.toml`)
+
 - ✅ Обновлен путь публикации: `build` → `.next`
 - ✅ Обновлена версия Node.js: `18` → `20`
 - ✅ Добавлен плагин `@netlify/plugin-nextjs`
@@ -12,17 +13,20 @@
 - ✅ Добавлена конфигурация для Netlify Functions
 
 ### 2. Next.js конфигурация (`next.config.mjs`)
+
 - ✅ Удален `distDir: 'build'` (используется стандартный `.next`)
 - ✅ Обновлен `SITE_URL`: `n-buryatii.ru` → `hotosho.ru`
 - ✅ Оставлен `unoptimized: true` для совместимости с Netlify
 - ✅ Сохранен `trailingSlash: true` для красивых URL
 
 ### 3. Package.json
+
 - ✅ Добавлен `@netlify/plugin-nextjs` в devDependencies
 - ✅ Добавлен скрипт `postinstall: "prisma generate"`
 - ✅ Все существующие скрипты сохранены
 
 ### 4. Переменные окружения (`.env.example`)
+
 - ✅ Обновлен `NEXT_PUBLIC_SITE_URL` → `hotosho.ru`
 - ✅ Удален реальный пароль email (заменен на placeholder)
 - ✅ Добавлены примеры для Supabase, Neon, Railway
@@ -30,6 +34,7 @@
 - ✅ Добавлена информация о JWT_SECRET (минимум 32 символа)
 
 ### 5. Документация
+
 - ✅ **NETLIFY_DEPLOY.md** - полная инструкция по деплою
   - Подготовка к деплою
   - Настройка базы данных (Supabase/Neon/Railway)
@@ -51,6 +56,7 @@
 ## 🎯 Следующие шаги для деплоя
 
 ### 1. Подготовка базы данных
+
 ```bash
 # Вариант 1: Supabase (рекомендуется)
 # 1. Зарегистрируйтесь на https://supabase.com
@@ -64,6 +70,7 @@
 ```
 
 ### 2. Загрузка в GitHub
+
 ```bash
 # Инициализация Git (если еще не сделано)
 git init
@@ -77,6 +84,7 @@ git push -u origin main
 ```
 
 ### 3. Деплой на Netlify
+
 ```bash
 # Способ 1: Через веб-интерфейс (рекомендуется)
 # 1. Перейдите на https://app.netlify.com
@@ -115,6 +123,7 @@ JWT_SECRET = your_random_32_character_secret_key_here
 ```
 
 ### 5. Применение миграций
+
 ```bash
 # После успешного деплоя
 # Вариант 1: Через Supabase SQL Editor
@@ -146,6 +155,7 @@ DATABASE_URL="your_supabase_url" npx tsx prisma/seed.ts
 ## 🔐 Безопасность
 
 Важно:
+
 - ✅ `.env` файл в `.gitignore` (не будет загружен в GitHub)
 - ✅ `.env.example` обновлен (без реальных паролей)
 - ✅ Используйте сложные пароли в Netlify Environment Variables
@@ -155,6 +165,7 @@ DATABASE_URL="your_supabase_url" npx tsx prisma/seed.ts
 ## 🚀 Автоматизация
 
 После настройки:
+
 - Каждый `git push` в `main` → автоматический деплой на production
 - Pull Request → создается preview deployment
 - Новая ветка → создается branch deployment
@@ -162,11 +173,12 @@ DATABASE_URL="your_supabase_url" npx tsx prisma/seed.ts
 ## 📞 Поддержка
 
 Вопросы? Проблемы?
+
 - 📖 См. [NETLIFY_DEPLOY.md](./NETLIFY_DEPLOY.md) - полная документация
 - ⚡ См. [QUICK_DEPLOY.md](./QUICK_DEPLOY.md) - быстрый старт
 - 🌐 [Netlify Docs](https://docs.netlify.com)
 - 🔷 [Next.js on Netlify](https://docs.netlify.com/frameworks/next-js/)
 
-## ✨ Готово к деплою!
+## ✨ Готово к деплою
 
 Все файлы обновлены и готовы для деплоя на Netlify. Следуйте инструкциям выше для успешного запуска.

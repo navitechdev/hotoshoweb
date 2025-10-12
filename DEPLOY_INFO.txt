@@ -45,7 +45,7 @@
 
 4️⃣  ПЕРЕМЕННЫЕ ОКРУЖЕНИЯ
     В Site settings → Environment variables добавьте:
-    
+
     DATABASE_URL = postgresql://postgres:...@db....supabase.co:5432/postgres
     NEXT_PUBLIC_SITE_URL = https://your-site.netlify.app
     EMAIL_SERVER = smtp.yandex.ru
@@ -67,7 +67,7 @@
 ╚══════════════════════════════════════════════════════════════╝
 
 📖 Полные инструкции:
-   
+
    QUICK_DEPLOY.md ............... Быстрый старт за 5 минут
    NETLIFY_DEPLOY.md ............. Полная документация
    ENVIRONMENT_VARIABLES.md ...... Все переменные окружения
