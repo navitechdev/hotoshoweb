@@ -9,7 +9,7 @@ interface Dog {
   title: string;
   image: string;
   gender: string;
-  age: string;
+  age?: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -334,7 +334,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                   <h4 className="font-medium">{dog.name}</h4>
                   <p className="text-sm text-gray-600">{dog.title}</p>
                   <p className="text-xs text-gray-500">
-                    {dog.gender === 'male' ? 'Кобель' : 'Сука'} • {dog.age}
+                    {dog.gender === 'male' ? 'Кобель' : 'Сука'}
                   </p>
                 </div>
                 <div className="flex gap-2">

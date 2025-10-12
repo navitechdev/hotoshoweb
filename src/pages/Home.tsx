@@ -18,15 +18,6 @@ import puppy2 from '../../public/images/puppy2.jpg';
 
 type Gender = 'male' | 'female';
 
-interface DogCardProps {
-  id: number;
-  name: string;
-  title: string;
-  image: StaticImageData;
-  gender: Gender;
-  age: string;
-}
-
 // FeatureCard component moved to src/components/ui/FeatureCard.tsx
 
 const Home: React.FC = () => {
@@ -36,31 +27,27 @@ const Home: React.FC = () => {
     title: string;
     image: StaticImageData;
     gender: 'male' | 'female';
-    age: string;
   }> = [
     {
       id: 1,
       name: 'ДРБ Лабримэ',
       title: 'Чемпион России , Чемпион Евразии, Победитель выставки Россия, Чемпион РКФ, Чемпион НКП',
       image: dog1,
-      gender: 'female',
-      age: '10 лет'
+      gender: 'female'
     },
     {
       id: 2,
       name: 'ДРБ Гохон-Сэнхэ',
       title: 'Чемпионка мира 2016 года',
       image: dog2,
-      gender: 'female',
-      age: '10 лет'
+      gender: 'female'
     },
     {
       id: 3,
       name: 'ДРБ Даржа',
       title: 'Чемпион России, Чемпион РКФ',
       image: dog3,
-      gender: 'male',
-      age: '2 года'
+      gender: 'male'
     }
   ];
 
@@ -169,7 +156,6 @@ const Home: React.FC = () => {
                   title={dog.title}
                   image={dog.image}
                   gender={dog.gender}
-                  age={dog.age}
                 />
               </motion.div>
             ))}

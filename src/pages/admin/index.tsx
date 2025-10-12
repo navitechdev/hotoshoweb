@@ -15,7 +15,7 @@ interface Dog {
   title: string;
   image: string;
   gender: string;
-  age: string;
+  age?: string;
 }
 
 interface Puppy {

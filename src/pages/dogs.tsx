@@ -12,12 +12,11 @@ import { DogContent } from '../lib/contentManager';
 import { useDogs } from '../hooks/useContentData';
 
 // Temporary DogCard component
-const DogCard = ({ name, title, image, gender, age, onImageClick }: {
+const DogCard = ({ name, title, image, gender, onImageClick }: {
   name: string;
   title: string;
   image: string;
   gender: string;
-  age: string;
   onImageClick: () => void;
 }) => (
   <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
@@ -51,7 +50,6 @@ const DogCard = ({ name, title, image, gender, age, onImageClick }: {
       </div>
       <div className="text-sm text-gray-600 mb-4">
         <p className="font-medium">{title}</p>
-        <p>Возраст: {age}</p>
       </div>
       {/* <Button as={Link} href={`/dogs/${name.toLowerCase()}`} size="sm" className="w-full">
         Подробнее
@@ -71,7 +69,6 @@ const defaultDogs: DogContent[] = [
     title: 'Чемпион породы',
     image: '/images/labrima.jpg',
     gender: 'male',
-    age: '3 года',
   },
   {
     id: 2,
@@ -79,7 +76,6 @@ const defaultDogs: DogContent[] = [
     title: 'Юный чемпион',
     image: '/images/gohon.jpg',
     gender: 'female',
-    age: '2 года',
   },
   {
     id: 3,
@@ -87,7 +83,6 @@ const defaultDogs: DogContent[] = [
     title: 'Будущий чемпион',
     image: '/images/darja.jpg',
     gender: 'male',
-    age: '1 год',
   },
 ];
 

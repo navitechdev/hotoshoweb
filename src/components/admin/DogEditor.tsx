@@ -312,7 +312,6 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                 />
                 <h4 className="text-lg font-semibold mb-2">{dog.name}</h4>
                 <div className="space-y-1 text-sm text-gray-600 mb-3">
-                  <p>Возраст: {dog.age}</p>
                   <p>Пол: {dog.gender === 'male' ? 'Кобель' : 'Сука'}</p>
                   {dog.title && <p>Титул: {dog.title}</p>}
                 </div>

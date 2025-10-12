@@ -19,7 +19,7 @@ export interface DogContent {
   title: string;
   image: string;
   gender: 'male' | 'female';
-  age: string;
+  age?: string;
 }
 
 export interface PuppyContent {

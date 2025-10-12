@@ -11,7 +11,7 @@ interface DogCardProps {
   title: string;
   image: StaticImageData | string;
   gender: Gender;
-  age: string;
+  age?: string;
   className?: string;
 }
 
@@ -65,10 +65,12 @@ const DogCard: React.FC<DogCardProps> = ({
                 <FaVenus className="text-pink-500 text-lg" />
               )}
             </div>
-            <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-medium flex items-center gap-1">
-              <FaPaw className="text-yellow-600" />
-              <span>{age}</span>
-            </div>
+            {age && (
+              <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-medium flex items-center gap-1">
+                <FaPaw className="text-yellow-600" />
+                <span>{age}</span>
+              </div>
+            )}
 
             {/* Кнопка увеличения */}
             <button
@@ -89,9 +91,11 @@ const DogCard: React.FC<DogCardProps> = ({
             <span className="text-sm text-gray-500">
               {gender === 'male' ? 'Кобель' : 'Сука'}
             </span>
-            <span className="text-sm font-medium text-primary">
-              {age}
-            </span>
+            {age && (
+              <span className="text-sm font-medium text-primary">
+                {age}
+              </span>
+            )}
           </div>
         </div>
       </div>
