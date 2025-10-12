@@ -29,16 +29,22 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { name, title, image, gender, age } = body;
 
-    // Валидация
-    if (!name || !title || !image || !gender || !age) {
+    // Валидация обязательных полей
+    if (!name || !image || !gender) {
       return NextResponse.json(
-        { success: false, error: 'Missing required fields' },
+        { success: false, error: 'Missing required fields: name, image, gender' },
         { status: 400 }
       );
     }
 
     const dog = await prisma.dog.create({
-      data: { name, title, image, gender, age },
+      data: { 
+        name, 
+        title: title || '', 
+        image, 
+        gender, 
+        age: age || '' 
+      },
     });
 
     return NextResponse.json({ success: true, data: dog }, { status: 201 });

@@ -3,6 +3,7 @@ import { NextApiRequest, NextApiResponse } from 'next';
 import formidable from 'formidable';
 import fs from 'fs';
 import path from 'path';
+import { jwtVerify } from 'jose';
 
 // Типы для formidable
 interface FormidableFile {
@@ -27,11 +28,28 @@ export const config = {
   },
 };
 
-// Функция для проверки авторизации (простая проверка)
-const isAuthenticated = (req: NextApiRequest): boolean => {
-  // Проверяем наличие session cookie или token
-  const cookies = req.cookies;
-  return !!cookies.session; // Вернёт true если есть session cookie
+// Функция для проверки авторизации
+const isAuthenticated = async (req: NextApiRequest): Promise<boolean> => {
+  try {
+    // Проверяем наличие auth-token cookie
+    const token = req.cookies['auth-token'];
+    if (!token) {
+      return false;
+    }
+
+    // Проверяем валидность токена
+    const secret = new TextEncoder().encode(
+      process.env.JWT_SECRET || 'your-secret-key-change-this-in-production'
+    );
+    
+    const { payload } = await jwtVerify(token, secret);
+    
+    // Проверяем наличие необходимых полей
+    return !!(payload.userId && payload.username && payload.role);
+  } catch (error) {
+    console.error('Auth check error:', error);
+    return false;
+  }
 };
 
 export default async function handler(
@@ -40,12 +58,13 @@ export default async function handler(
 ) {
   // Только POST запросы
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
+    return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
   // Проверка авторизации
-  if (!isAuthenticated(req)) {
-    return res.status(401).json({ error: 'Unauthorized' });
+  const authenticated = await isAuthenticated(req);
+  if (!authenticated) {
+    return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 
   try {
