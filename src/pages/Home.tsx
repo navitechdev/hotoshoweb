@@ -38,7 +38,7 @@ const Home: React.FC = () => {
     {
       id: 2,
       name: 'ДРБ Гохон-Сэнхэ',
-      title: 'Чемпионка мира 2016 года',
+      title: 'Чемпион мира 2016 года',
       image: dog2,
       gender: 'female'
     },
