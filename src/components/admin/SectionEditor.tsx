@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FaPlus, FaEdit, FaTrash, FaSave, FaTimes } from 'react-icons/fa';
+import { FaPlus, FaEdit, FaTrash, FaSave, FaTimes, FaSpinner } from 'react-icons/fa';
+import { uploadImage, optimizeImage } from '../../lib/uploadUtils';
 
 export interface Section {
   id: string;
@@ -26,6 +27,7 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
   const [isAdding, setIsAdding] = useState(false);
   const [selectedPage, setSelectedPage] = useState<string>('home');
   const [selectedType, setSelectedType] = useState<string>('all');
+  const [uploading, setUploading] = useState(false);
 
   const pages = ['home', 'about', 'breed', 'contact'];
   const sectionTypes = [
@@ -107,17 +109,32 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
     });
   };
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const result = reader.result;
-        if (typeof result === 'string') {
-          setEditForm(prev => ({ ...prev, image: result }));
-        }
-      };
-      reader.readAsDataURL(file);
+    if (!file) return;
+
+    setUploading(true);
+    try {
+      // Оптимизируем изображение перед загрузкой
+      const optimizedFile = await optimizeImage(file, 1920, 1080, 0.8);
+      
+      // Загружаем на сервер
+      const result = await uploadImage(optimizedFile, 'images');
+      
+      if (result.success && result.url) {
+        setEditForm(prev => ({ ...prev, image: result.url }));
+        
+        // Показываем уведомление об успешной загрузке
+        const sizeKB = result.size ? (result.size / 1024).toFixed(2) : '?';
+        console.log(`✅ Изображение загружено: ${result.filename} (${sizeKB} KB)`);
+      } else {
+        alert(`Ошибка загрузки: ${result.error || 'Неизвестная ошибка'}`);
+      }
+    } catch (error) {
+      console.error('Error uploading image:', error);
+      alert('Не удалось загрузить изображение');
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -299,8 +316,15 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
                 accept="image/*"
                 onChange={handleImageUpload}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                disabled={uploading}
               />
-              {editForm.image && (
+              {uploading && (
+                <div className="flex items-center gap-2 mt-2 text-blue-600">
+                  <FaSpinner className="animate-spin" />
+                  <span className="text-sm">Загрузка изображения...</span>
+                </div>
+              )}
+              {editForm.image && !uploading && (
                 <div className="mt-2">
                   <img
                     src={editForm.image}

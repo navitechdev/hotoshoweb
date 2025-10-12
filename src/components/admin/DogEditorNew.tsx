@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEdit, FaSave, FaTimes, FaPlus, FaTrash } from 'react-icons/fa';
+import { FaEdit, FaSave, FaTimes, FaPlus, FaTrash, FaSpinner } from 'react-icons/fa';
 import Button from '../ui/Button';
+import { uploadImage, optimizeImage } from '../../lib/uploadUtils';
 
 interface Dog {
   id: number;
@@ -24,6 +25,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
   const [editForm, setEditForm] = useState<Partial<Dog>>({});
   const [isAdding, setIsAdding] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [newDog, setNewDog] = useState<Partial<Dog>>({
     name: '',
     age: '',
@@ -32,21 +34,38 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
     image: ''
   });
 
-  // Функция для загрузки изображения
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>, isEdit: boolean = false) => {
+  // Функция для загрузки изображения на сервер
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, isEdit: boolean = false) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const result = reader.result as string;
-      if (isEdit) {
-        setEditForm({ ...editForm, image: result });
+    setUploading(true);
+    try {
+      // Оптимизируем изображение перед загрузкой (resize до 1920x1080, качество 80%)
+      const optimizedFile = await optimizeImage(file, 1920, 1080, 0.8);
+      
+      // Загружаем на сервер
+      const result = await uploadImage(optimizedFile, 'dogs');
+      
+      if (result.success && result.url) {
+        if (isEdit) {
+          setEditForm({ ...editForm, image: result.url });
+        } else {
+          setNewDog({ ...newDog, image: result.url });
+        }
+        
+        // Показываем уведомление об успешной загрузке
+        const sizeKB = result.size ? (result.size / 1024).toFixed(2) : '?';
+        console.log(`✅ Изображение загружено: ${result.filename} (${sizeKB} KB)`);
       } else {
-        setNewDog({ ...newDog, image: result });
+        alert(`Ошибка загрузки: ${result.error || 'Неизвестная ошибка'}`);
       }
-    };
-    reader.readAsDataURL(file);
+    } catch (error) {
+      console.error('Error uploading image:', error);
+      alert('Не удалось загрузить изображение');
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleEdit = (dog: Dog) => {
@@ -220,9 +239,15 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                 accept="image/*"
                 onChange={(e) => handleImageUpload(e, false)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-                disabled={loading}
+                disabled={loading || uploading}
               />
-              {newDog.image && (
+              {uploading && (
+                <div className="flex items-center gap-2 mt-2 text-blue-600">
+                  <FaSpinner className="animate-spin" />
+                  <span className="text-sm">Загрузка изображения...</span>
+                </div>
+              )}
+              {newDog.image && !uploading && (
                 <img src={newDog.image} alt="Preview" className="mt-2 h-32 object-cover rounded" />
               )}
             </div>
@@ -302,9 +327,15 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                     accept="image/*"
                     onChange={(e) => handleImageUpload(e, true)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-                    disabled={loading}
+                    disabled={loading || uploading}
                   />
-                  {editForm.image && (
+                  {uploading && (
+                    <div className="flex items-center gap-2 mt-2 text-blue-600">
+                      <FaSpinner className="animate-spin" />
+                      <span className="text-sm">Загрузка изображения...</span>
+                    </div>
+                  )}
+                  {editForm.image && !uploading && (
                     <img src={editForm.image} alt="Preview" className="mt-2 h-32 object-cover rounded" />
                   )}
                 </div>

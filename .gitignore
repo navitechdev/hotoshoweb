@@ -44,6 +44,13 @@ pnpm-debug.log*
 .env.test.local
 .env.production.local
 
+# Uploaded files (user content, not in version control)
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/dogs/.gitkeep
+!public/uploads/puppies/.gitkeep
+!public/uploads/images/.gitkeep
+
 # Vercel
 .vercel
 .vercel_build_output
