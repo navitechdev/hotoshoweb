@@ -1,62 +1,16 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { FaFilter, FaSearch, FaVenus, FaMars } from 'react-icons/fa';
+import { FaFilter, FaSearch } from 'react-icons/fa';
 
 // Components
 import Button from '../components/ui/Button';
 import ImageModal from '../components/ui/ImageModal';
+import DogCard from '../components/cards/DogCard';
 // Content Manager
 import { DogContent } from '../lib/contentManager';
 // Hooks
 import { useDogs } from '../hooks/useContentData';
-
-// Temporary DogCard component
-const DogCard = ({ name, title, image, gender, onImageClick }: {
-  name: string;
-  title: string;
-  image: string;
-  gender: string;
-  onImageClick: () => void;
-}) => (
-  <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
-    <div
-      className="h-64 overflow-hidden cursor-pointer group relative"
-      onClick={onImageClick}
-    >
-      <img
-        src={image}
-        alt={name}
-        className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-      />
-      {/* Подсказка при наведении */}
-      <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
-        <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-medium">
-          🔍 Нажмите для увеличения
-        </span>
-      </div>
-    </div>
-    <div className="p-6">
-      <div className="flex justify-between items-start mb-2">
-        <h3 className="text-xl font-bold text-gray-900">{name}</h3>
-        <span className="flex items-center text-sm text-gray-600">
-          {gender === 'male' ? (
-            <FaMars className="text-blue-500 mr-1" />
-          ) : (
-            <FaVenus className="text-pink-500 mr-1" />
-          )}
-          {gender === 'male' ? 'Кобель' : 'Сука'}
-        </span>
-      </div>
-      <div className="text-sm text-gray-600 mb-4">
-        <p className="font-medium">{title}</p>
-      </div>
-      {/* <Button as={Link} href={`/dogs/${name.toLowerCase()}`} size="sm" className="w-full">
-        Подробнее
-      </Button> */}
-    </div>
-  </div>
-);
 
 // Types
 type Gender = 'male' | 'female';
@@ -93,21 +47,12 @@ const Dogs: React.FC = () => {
     search: '',
   });
   const [showFilters, setShowFilters] = useState(false);
-  const [modalImage, setModalImage] = useState<{ url: string; alt: string } | null>(null);
 
   const filteredDogs = dogs.filter(dog => {
     const matchesGender = filters.gender === 'all' || dog.gender === filters.gender;
     const matchesSearch = dog.name.toLowerCase().includes(filters.search.toLowerCase());
     return matchesGender && matchesSearch;
   });
-
-  const handleImageClick = (imageUrl: string, dogName: string) => {
-    setModalImage({ url: imageUrl, alt: dogName });
-  };
-
-  const closeModal = () => {
-    setModalImage(null);
-  };
 
   return (
     <div className="py-12 bg-gray-50">
@@ -178,10 +123,7 @@ const Dogs: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
               >
-                <DogCard
-                  {...dog}
-                  onImageClick={() => handleImageClick(dog.image, dog.name)}
-                />
+                <DogCard {...dog} />
               </motion.div>
             ))}
           </div>
@@ -206,14 +148,6 @@ const Dogs: React.FC = () => {
           </Button>
         </div>
       </div>
-
-      {/* Модальное окно для просмотра изображения */}
-      <ImageModal
-        isOpen={modalImage !== null}
-        onClose={closeModal}
-        imageUrl={modalImage?.url || ''}
-        alt={modalImage?.alt || ''}
-      />
     </div>
   );
 };
