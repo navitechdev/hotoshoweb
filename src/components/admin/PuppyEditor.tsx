@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEdit, FaSave, FaTimes, FaPlus, FaTrash } from 'react-icons/fa';
+import { FaEdit, FaSave, FaTimes, FaPlus, FaTrash, FaSpinner, FaImage } from 'react-icons/fa';
+import toast from 'react-hot-toast';
 import Button from '../ui/Button';
 import { PuppyContent, addPuppy, updatePuppy, deletePuppy } from '../../lib/contentManager';
+import { uploadImage, optimizeImage } from '../../lib/uploadUtils';
 
 interface PuppyEditorProps {
   puppies: PuppyContent[];
@@ -22,22 +24,73 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
     available: true,
     price: ''
   });
+  const [uploading, setUploading] = useState(false);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isEditMode, setIsEditMode] = useState(false);
 
-  // Функция для загрузки изображения
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>, isEdit: boolean = false, puppyId?: number) => {
+  // Функция для выбора файла и создания превью
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>, isEdit: boolean = false) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (!file.type.startsWith('image/')) {
+      toast.error('Пожалуйста, выберите изображение');
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error('Размер файла не должен превышать 10MB');
+      return;
+    }
+
     const reader = new FileReader();
     reader.onloadend = () => {
-      const result = reader.result as string;
-      if (isEdit && puppyId !== undefined) {
-        setEditForm((prev) => ({ ...prev, image: result }));
-      } else {
-        setNewPuppy((prev) => ({ ...prev, image: result }));
-      }
+      setImagePreview(reader.result as string);
+      setSelectedFile(file);
+      setIsEditMode(isEdit);
     };
     reader.readAsDataURL(file);
+  };
+
+  // Функция для загрузки изображения на сервер
+  const handleImageUpload = async () => {
+    if (!selectedFile) return;
+
+    const toastId = toast.loading('Оптимизация изображения...');
+    setUploading(true);
+
+    try {
+      const optimizedFile = await optimizeImage(selectedFile, 1920, 1080, 0.8);
+      toast.loading('Загрузка на сервер...', { id: toastId });
+
+      const result = await uploadImage(optimizedFile, 'puppies');
+
+      if (result.success && result.url) {
+        const sizeKB = result.size ? (result.size / 1024).toFixed(2) : '0';
+        if (isEditMode) {
+          setEditForm({ ...editForm, image: result.url });
+        } else {
+          setNewPuppy({ ...newPuppy, image: result.url });
+        }
+        toast.success(`Изображение загружено (${sizeKB} KB)`, { id: toastId });
+        setImagePreview(null);
+        setSelectedFile(null);
+      } else {
+        toast.error(result.error || 'Ошибка загрузки изображения', { id: toastId });
+      }
+    } catch (error) {
+      console.error('Upload error:', error);
+      toast.error('Не удалось загрузить изображение', { id: toastId });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  // Функция для отмены загрузки
+  const handleCancelUpload = () => {
+    setImagePreview(null);
+    setSelectedFile(null);
   };
 
   const handleEdit = (puppy: PuppyContent) => {
@@ -45,22 +98,45 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
     setEditForm(puppy);
   };
 
-  const handleSave = (id: number) => {
-    updatePuppy(id, editForm);
-    setEditingId(null);
-    setEditForm({});
-    onUpdate();
-  };
-
-  const handleDelete = (id: number) => {
-    if (confirm('Вы уверены, что хотите удалить этого щенка?')) {
-      deletePuppy(id);
+  const handleSave = async (id: number) => {
+    const toastId = toast.loading('Сохранение изменений...');
+    
+    try {
+      updatePuppy(id, editForm);
+      setEditingId(null);
+      setEditForm({});
       onUpdate();
+      toast.success('Щенок успешно обновлен', { id: toastId });
+    } catch (error) {
+      console.error('Save error:', error);
+      toast.error('Ошибка при сохранении', { id: toastId });
     }
   };
 
-  const handleAdd = () => {
-    if (newPuppy.name && newPuppy.image) {
+  const handleDelete = async (id: number) => {
+    if (confirm('Вы уверены, что хотите удалить этого щенка?')) {
+      const toastId = toast.loading('Удаление...');
+      
+      try {
+        deletePuppy(id);
+        onUpdate();
+        toast.success('Щенок удален', { id: toastId });
+      } catch (error) {
+        console.error('Delete error:', error);
+        toast.error('Ошибка при удалении', { id: toastId });
+      }
+    }
+  };
+
+  const handleAdd = async () => {
+    if (!newPuppy.name || !newPuppy.image) {
+      toast.error('Пожалуйста, заполните имя и загрузите изображение');
+      return;
+    }
+
+    const toastId = toast.loading('Добавление щенка...');
+    
+    try {
       const puppy: PuppyContent = {
         id: Date.now(),
         name: newPuppy.name,
@@ -75,6 +151,10 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
       setNewPuppy({ name: '', birthDate: '', gender: 'male', description: '', image: '', available: true, price: '' });
       setIsAdding(false);
       onUpdate();
+      toast.success('Щенок успешно добавлен', { id: toastId });
+    } catch (error) {
+      console.error('Add error:', error);
+      toast.error('Ошибка при добавлении щенка', { id: toastId });
     }
   };
 
@@ -167,6 +247,49 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Фото щенка *
               </label>
+              
+              {imagePreview && !isEditMode && (
+                <div className="mb-3 p-4 bg-gray-50 rounded-lg border-2 border-dashed border-blue-300">
+                  <div className="flex items-start gap-4">
+                    <img 
+                      src={imagePreview} 
+                      alt="Preview" 
+                      className="w-32 h-32 object-cover rounded-lg shadow-md" 
+                    />
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-gray-700 mb-2">Предпросмотр</p>
+                      <p className="text-xs text-gray-500 mb-3">
+                        {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(2)} KB)
+                      </p>
+                      <div className="flex gap-2">
+                        <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
+                          {uploading ? (
+                            <>
+                              <FaSpinner className="animate-spin mr-2" />
+                              Загрузка...
+                            </>
+                          ) : (
+                            <>
+                              <FaImage className="mr-2" />
+                              Загрузить
+                            </>
+                          )}
+                        </Button>
+                        <Button 
+                          onClick={handleCancelUpload} 
+                          variant="secondary" 
+                          size="sm"
+                          disabled={uploading}
+                        >
+                          <FaTimes className="mr-2" />
+                          Отмена
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div className="space-y-2">
                 <div>
                   <label htmlFor="puppy-upload-image" className="block text-sm text-gray-600 mb-1">
@@ -176,8 +299,9 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
                     id="puppy-upload-image"
                     type="file"
                     accept="image/*"
-                    onChange={(e) => handleImageUpload(e, false)}
+                    onChange={(e) => handleFileSelect(e, false)}
                     className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-white hover:file:bg-accent-dark"
+                    disabled={uploading}
                   />
                 </div>
                 <div>
@@ -194,7 +318,8 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
                   />
                 </div>
                 {newPuppy.image && (
-                  <div className="mt-2">
+                  <div className="mt-2 flex items-center gap-2">
+                    <span className="text-green-600 text-sm">✓ Изображение загружено</span>
                     <img src={newPuppy.image} alt="Preview" className="max-h-40 rounded-lg object-cover" />
                   </div>
                 )}
@@ -301,6 +426,49 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       Фото щенка
                     </label>
+                    
+                    {imagePreview && isEditMode && (
+                      <div className="mb-3 p-4 bg-gray-50 rounded-lg border-2 border-dashed border-blue-300">
+                        <div className="flex items-start gap-4">
+                          <img 
+                            src={imagePreview} 
+                            alt="Preview" 
+                            className="w-32 h-32 object-cover rounded-lg shadow-md" 
+                          />
+                          <div className="flex-1">
+                            <p className="text-sm font-medium text-gray-700 mb-2">Предпросмотр</p>
+                            <p className="text-xs text-gray-500 mb-3">
+                              {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(2)} KB)
+                            </p>
+                            <div className="flex gap-2">
+                              <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
+                                {uploading ? (
+                                  <>
+                                    <FaSpinner className="animate-spin mr-2" />
+                                    Загрузка...
+                                  </>
+                                ) : (
+                                  <>
+                                    <FaImage className="mr-2" />
+                                    Загрузить
+                                  </>
+                                )}
+                              </Button>
+                              <Button 
+                                onClick={handleCancelUpload} 
+                                variant="secondary" 
+                                size="sm"
+                                disabled={uploading}
+                              >
+                                <FaTimes className="mr-2" />
+                                Отмена
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     <div className="space-y-2">
                       <div>
                         <label htmlFor={`edit-upload-${puppy.id}`} className="block text-sm text-gray-600 mb-1">
@@ -310,8 +478,9 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
                           id={`edit-upload-${puppy.id}`}
                           type="file"
                           accept="image/*"
-                          onChange={(e) => handleImageUpload(e, true, puppy.id)}
+                          onChange={(e) => handleFileSelect(e, true)}
                           className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-white hover:file:bg-accent-dark"
+                          disabled={uploading}
                         />
                       </div>
                       <div>
@@ -327,7 +496,8 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
                         />
                       </div>
                       {editForm.image && (
-                        <div className="mt-2">
+                        <div className="mt-2 flex items-center gap-2">
+                          <span className="text-green-600 text-sm">✓ Изображение загружено</span>
                           <img src={editForm.image} alt="Preview" className="max-h-40 rounded-lg object-cover" />
                         </div>
                       )}

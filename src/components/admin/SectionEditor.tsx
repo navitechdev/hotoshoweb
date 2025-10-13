@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FaPlus, FaEdit, FaTrash, FaSave, FaTimes, FaSpinner } from 'react-icons/fa';
+import { FaPlus, FaEdit, FaTrash, FaSave, FaTimes, FaSpinner, FaImage } from 'react-icons/fa';
+import toast from 'react-hot-toast';
 import { uploadImage, optimizeImage } from '../../lib/uploadUtils';
 
 export interface Section {
@@ -28,6 +29,8 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
   const [selectedPage, setSelectedPage] = useState<string>('home');
   const [selectedType, setSelectedType] = useState<string>('all');
   const [uploading, setUploading] = useState(false);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   const pages = ['home', 'about', 'breed', 'contact'];
   const sectionTypes = [
@@ -49,6 +52,74 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
     return pageMatch && typeMatch;
   });
 
+  // Обработка выбора файла с предпросмотром
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Проверка типа файла
+    if (!file.type.startsWith('image/')) {
+      toast.error('Пожалуйста, выберите изображение');
+      return;
+    }
+
+    // Проверка размера файла (10MB)
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error('Размер файла не должен превышать 10MB');
+      return;
+    }
+
+    // Создаем предпросмотр
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImagePreview(reader.result as string);
+      setSelectedFile(file);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Загрузка изображения на сервер
+  const handleImageUpload = async () => {
+    if (!selectedFile) return;
+
+    const toastId = toast.loading('Оптимизация изображения...');
+    setUploading(true);
+
+    try {
+      // Оптимизируем изображение
+      const optimizedFile = await optimizeImage(selectedFile, 1920, 1080, 0.8);
+      
+      toast.loading('Загрузка на сервер...', { id: toastId });
+      
+      // Загружаем на сервер
+      const result = await uploadImage(optimizedFile, 'images');
+      
+      if (result.success && result.url) {
+        const sizeKB = result.size ? (result.size / 1024).toFixed(2) : '?';
+        
+        setEditForm({ ...editForm, image: result.url });
+        toast.success(`Изображение загружено (${sizeKB} KB)`, { id: toastId });
+        
+        // Очищаем предпросмотр
+        setImagePreview(null);
+        setSelectedFile(null);
+      } else {
+        toast.error(result.error || 'Ошибка загрузки', { id: toastId });
+      }
+    } catch (error) {
+      console.error('Error uploading image:', error);
+      toast.error('Не удалось загрузить изображение', { id: toastId });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  // Отмена загрузки изображения
+  const handleCancelUpload = () => {
+    setImagePreview(null);
+    setSelectedFile(null);
+  };
+
   const handleEdit = (section: Section) => {
     setEditingId(section.id);
     setEditForm({ ...section });
@@ -56,37 +127,46 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
   };
 
   const handleSave = async () => {
-    if (isAdding) {
-      const newSection: Section = {
-        id: `section_${Date.now()}`,
-        page: selectedPage,
-        sectionType: editForm.sectionType || 'hero',
-        title: editForm.title || '',
-        subtitle: editForm.subtitle,
-        description: editForm.description,
-        content: editForm.content,
-        image: editForm.image,
-        order: sections.filter(s => s.page === selectedPage).length,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-      onUpdate([...sections, newSection]);
-    } else if (editingId) {
-      const updatedSections = sections.map(section =>
-        section.id === editingId
-          ? { ...section, ...editForm, updatedAt: new Date().toISOString() }
-          : section
-      );
-      onUpdate(updatedSections);
+    const toastId = toast.loading(isAdding ? 'Добавление секции...' : 'Сохранение...');
+    
+    try {
+      if (isAdding) {
+        const newSection: Section = {
+          id: `section_${Date.now()}`,
+          page: selectedPage,
+          sectionType: editForm.sectionType || 'hero',
+          title: editForm.title || '',
+          subtitle: editForm.subtitle,
+          description: editForm.description,
+          content: editForm.content,
+          image: editForm.image,
+          order: sections.filter(s => s.page === selectedPage).length,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        };
+        onUpdate([...sections, newSection]);
+        toast.success('Секция добавлена', { id: toastId });
+      } else if (editingId) {
+        const updatedSections = sections.map(section =>
+          section.id === editingId
+            ? { ...section, ...editForm, updatedAt: new Date().toISOString() }
+            : section
+        );
+        onUpdate(updatedSections);
+        toast.success('Секция обновлена', { id: toastId });
+      }
+      setEditingId(null);
+      setEditForm({});
+      setIsAdding(false);
+    } catch (error) {
+      toast.error('Ошибка при сохранении', { id: toastId });
     }
-    setEditingId(null);
-    setEditForm({});
-    setIsAdding(false);
   };
 
   const handleDelete = (id: string) => {
     if (confirm('Удалить эту секцию?')) {
       onUpdate(sections.filter(section => section.id !== id));
+      toast.success('Секция удалена');
     }
   };
 
@@ -94,6 +174,8 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
     setEditingId(null);
     setEditForm({});
     setIsAdding(false);
+    setImagePreview(null);
+    setSelectedFile(null);
   };
 
   const handleAddNew = () => {
@@ -107,35 +189,6 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
       content: '',
       image: '',
     });
-  };
-
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploading(true);
-    try {
-      // Оптимизируем изображение перед загрузкой
-      const optimizedFile = await optimizeImage(file, 1920, 1080, 0.8);
-      
-      // Загружаем на сервер
-      const result = await uploadImage(optimizedFile, 'images');
-      
-      if (result.success && result.url) {
-        setEditForm(prev => ({ ...prev, image: result.url }));
-        
-        // Показываем уведомление об успешной загрузке
-        const sizeKB = result.size ? (result.size / 1024).toFixed(2) : '?';
-        console.log(`✅ Изображение загружено: ${result.filename} (${sizeKB} KB)`);
-      } else {
-        alert(`Ошибка загрузки: ${result.error || 'Неизвестная ошибка'}`);
-      }
-    } catch (error) {
-      console.error('Error uploading image:', error);
-      alert('Не удалось загрузить изображение');
-    } finally {
-      setUploading(false);
-    }
   };
 
   const moveSection = (id: string, direction: 'up' | 'down') => {
@@ -310,29 +363,74 @@ const SectionEditor: React.FC<SectionEditorProps> = ({ sections, onUpdate }) => 
               <label htmlFor="edit-image" className="block text-sm font-medium text-gray-700 mb-1">
                 Изображение
               </label>
+              
+              {/* Предпросмотр изображения */}
+              {imagePreview && (
+                <div className="mb-3 p-4 bg-gray-50 rounded-lg border-2 border-dashed border-blue-300">
+                  <div className="flex items-start gap-4">
+                    <img 
+                      src={imagePreview} 
+                      alt="Preview" 
+                      className="w-32 h-32 object-cover rounded-lg shadow-md"
+                    />
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-gray-700 mb-2">Предпросмотр</p>
+                      <p className="text-xs text-gray-500 mb-3">
+                        {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(2)} KB)
+                      </p>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={handleImageUpload}
+                          disabled={uploading}
+                          className="px-3 py-1.5 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors flex items-center gap-2 text-sm disabled:opacity-50"
+                        >
+                          {uploading ? (
+                            <>
+                              <FaSpinner className="animate-spin" />
+                              Загрузка...
+                            </>
+                          ) : (
+                            <>
+                              <FaImage />
+                              Загрузить
+                            </>
+                          )}
+                        </button>
+                        <button
+                          onClick={handleCancelUpload}
+                          disabled={uploading}
+                          className="px-3 py-1.5 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition-colors flex items-center gap-2 text-sm disabled:opacity-50"
+                        >
+                          <FaTimes />
+                          Отмена
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              
+              {/* Текущее изображение */}
+              {editForm.image && !imagePreview && (
+                <div className="mb-3">
+                  <img
+                    src={editForm.image}
+                    alt="Current"
+                    className="max-w-xs h-32 object-cover rounded-md shadow-md"
+                  />
+                  <p className="text-xs text-green-600 mt-1">✓ Изображение загружено</p>
+                </div>
+              )}
+              
+              {/* Input для выбора файла */}
               <input
                 id="edit-image"
                 type="file"
                 accept="image/*"
-                onChange={handleImageUpload}
+                onChange={handleFileSelect}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
                 disabled={uploading}
               />
-              {uploading && (
-                <div className="flex items-center gap-2 mt-2 text-blue-600">
-                  <FaSpinner className="animate-spin" />
-                  <span className="text-sm">Загрузка изображения...</span>
-                </div>
-              )}
-              {editForm.image && !uploading && (
-                <div className="mt-2">
-                  <img
-                    src={editForm.image}
-                    alt="Preview"
-                    className="max-w-xs h-32 object-cover rounded-md"
-                  />
-                </div>
-              )}
             </div>
 
             <div className="flex gap-2 pt-4">

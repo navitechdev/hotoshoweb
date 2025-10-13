@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEdit, FaSave, FaTimes, FaPlus, FaTrash, FaSpinner } from 'react-icons/fa';
+import { FaEdit, FaSave, FaTimes, FaPlus, FaTrash, FaSpinner, FaImage } from 'react-icons/fa';
+import toast from 'react-hot-toast';
 import Button from '../ui/Button';
 import { uploadImage, optimizeImage } from '../../lib/uploadUtils';
 
@@ -26,6 +27,9 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
   const [isAdding, setIsAdding] = useState(false);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isEditMode, setIsEditMode] = useState(false);
   const [newDog, setNewDog] = useState<Partial<Dog>>({
     name: '',
     age: '',
@@ -34,38 +38,79 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
     image: ''
   });
 
-  // Функция для загрузки изображения на сервер
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, isEdit: boolean = false) => {
+  // Обработка выбора файла с предпросмотром
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>, isEdit: boolean = false) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    // Проверка типа файла
+    if (!file.type.startsWith('image/')) {
+      toast.error('Пожалуйста, выберите изображение');
+      return;
+    }
+
+    // Проверка размера файла (10MB)
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error('Размер файла не должен превышать 10MB');
+      return;
+    }
+
+    // Создаем предпросмотр
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImagePreview(reader.result as string);
+      setSelectedFile(file);
+      setIsEditMode(isEdit);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Загрузка изображения на сервер
+  const handleImageUpload = async () => {
+    if (!selectedFile) return;
+
+    const toastId = toast.loading('Оптимизация изображения...');
     setUploading(true);
+
     try {
-      // Оптимизируем изображение перед загрузкой (resize до 1920x1080, качество 80%)
-      const optimizedFile = await optimizeImage(file, 1920, 1080, 0.8);
-      
+      // Оптимизируем изображение
+      const optimizedFile = await optimizeImage(selectedFile, 1920, 1080, 0.8);
+
+      toast.loading('Загрузка на сервер...', { id: toastId });
+
       // Загружаем на сервер
       const result = await uploadImage(optimizedFile, 'dogs');
-      
+
       if (result.success && result.url) {
-        if (isEdit) {
+        const sizeKB = result.size ? (result.size / 1024).toFixed(2) : '?';
+
+        if (isEditMode) {
           setEditForm({ ...editForm, image: result.url });
         } else {
           setNewDog({ ...newDog, image: result.url });
         }
-        
-        // Показываем уведомление об успешной загрузке
-        const sizeKB = result.size ? (result.size / 1024).toFixed(2) : '?';
-        console.log(`✅ Изображение загружено: ${result.filename} (${sizeKB} KB)`);
+
+        toast.success(`Изображение загружено (${sizeKB} KB)`, { id: toastId });
+
+        // Очищаем предпросмотр
+        setImagePreview(null);
+        setSelectedFile(null);
       } else {
-        alert(`Ошибка загрузки: ${result.error || 'Неизвестная ошибка'}`);
+        toast.error(result.error || 'Ошибка загрузки', { id: toastId });
       }
     } catch (error) {
       console.error('Error uploading image:', error);
-      alert('Не удалось загрузить изображение');
+      toast.error('Не удалось загрузить изображение', { id: toastId });
     } finally {
       setUploading(false);
     }
+  };
+
+  // Отмена загрузки изображения
+  const handleCancelUpload = () => {
+    setImagePreview(null);
+    setSelectedFile(null);
+    setIsEditMode(false);
   };
 
   const handleEdit = (dog: Dog) => {
@@ -74,7 +119,9 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
   };
 
   const handleSave = async (id: number) => {
+    const toastId = toast.loading('Сохранение...');
     setLoading(true);
+
     try {
       const response = await fetch('/api/dogs', {
         method: 'PUT',
@@ -85,15 +132,16 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
       const result = await response.json();
 
       if (result.success) {
+        toast.success('Собака успешно обновлена', { id: toastId });
         setEditingId(null);
         setEditForm({});
         onUpdate();
       } else {
-        alert(`Ошибка: ${result.error}`);
+        toast.error(result.error || 'Ошибка сохранения', { id: toastId });
       }
     } catch (error) {
       console.error('Error updating dog:', error);
-      alert('Не удалось обновить собаку');
+      toast.error('Не удалось обновить собаку', { id: toastId });
     } finally {
       setLoading(false);
     }
@@ -102,7 +150,9 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
   const handleDelete = async (id: number) => {
     if (!confirm('Вы уверены, что хотите удалить эту собаку?')) return;
 
+    const toastId = toast.loading('Удаление...');
     setLoading(true);
+
     try {
       const response = await fetch(`/api/dogs?id=${id}`, {
         method: 'DELETE',
@@ -111,13 +161,14 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
       const result = await response.json();
 
       if (result.success) {
+        toast.success('Собака удалена', { id: toastId });
         onUpdate();
       } else {
-        alert(`Ошибка: ${result.error}`);
+        toast.error(result.error || 'Ошибка удаления', { id: toastId });
       }
     } catch (error) {
       console.error('Error deleting dog:', error);
-      alert('Не удалось удалить собаку');
+      toast.error('Не удалось удалить собаку', { id: toastId });
     } finally {
       setLoading(false);
     }
@@ -125,11 +176,13 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
 
   const handleAdd = async () => {
     if (!newDog.name || !newDog.image) {
-      alert('Заполните обязательные поля: имя и фото');
+      toast.error('Заполните обязательные поля: имя и фото');
       return;
     }
 
+    const toastId = toast.loading('Добавление собаки...');
     setLoading(true);
+
     try {
       const response = await fetch('/api/dogs', {
         method: 'POST',
@@ -140,15 +193,16 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
       const result = await response.json();
 
       if (result.success) {
+        toast.success('Собака успешно добавлена', { id: toastId });
         setNewDog({ name: '', age: '', gender: 'male', title: '', image: '' });
         setIsAdding(false);
         onUpdate();
       } else {
-        alert(`Ошибка: ${result.error}`);
+        toast.error(result.error || 'Ошибка добавления', { id: toastId });
       }
     } catch (error) {
       console.error('Error adding dog:', error);
-      alert('Не удалось добавить собаку');
+      toast.error('Не удалось добавить собаку', { id: toastId });
     } finally {
       setLoading(false);
     }
@@ -233,23 +287,75 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
               <label htmlFor="new-dog-image" className="block text-sm font-medium text-gray-700 mb-1">
                 Фото собаки *
               </label>
+
+              {/* Предпросмотр изображения */}
+              {imagePreview && !isEditMode && (
+                <div className="mb-3 p-4 bg-gray-50 rounded-lg border-2 border-dashed border-blue-300">
+                  <div className="flex items-start gap-4">
+                    <img
+                      src={imagePreview}
+                      alt="Preview"
+                      className="w-32 h-32 object-cover rounded-lg shadow-md"
+                    />
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-gray-700 mb-2">Предпросмотр</p>
+                      <p className="text-xs text-gray-500 mb-3">
+                        {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(2)} KB)
+                      </p>
+                      <div className="flex gap-2">
+                        <Button
+                          onClick={handleImageUpload}
+                          size="sm"
+                          disabled={uploading}
+                        >
+                          {uploading ? (
+                            <>
+                              <FaSpinner className="animate-spin mr-2" />
+                              Загрузка...
+                            </>
+                          ) : (
+                            <>
+                              <FaImage className="mr-2" />
+                              Загрузить
+                            </>
+                          )}
+                        </Button>
+                        <Button
+                          onClick={handleCancelUpload}
+                          variant="secondary"
+                          size="sm"
+                          disabled={uploading}
+                        >
+                          <FaTimes className="mr-2" />
+                          Отмена
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Загруженное изображение */}
+              {newDog.image && !imagePreview && (
+                <div className="mb-3">
+                  <img
+                    src={newDog.image}
+                    alt="Uploaded"
+                    className="h-32 object-cover rounded-lg shadow-md"
+                  />
+                  <p className="text-xs text-green-600 mt-1">✓ Изображение загружено</p>
+                </div>
+              )}
+
+              {/* Input для выбора файла */}
               <input
                 id="new-dog-image"
                 type="file"
                 accept="image/*"
-                onChange={(e) => handleImageUpload(e, false)}
+                onChange={(e) => handleFileSelect(e, false)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                 disabled={loading || uploading}
               />
-              {uploading && (
-                <div className="flex items-center gap-2 mt-2 text-blue-600">
-                  <FaSpinner className="animate-spin" />
-                  <span className="text-sm">Загрузка изображения...</span>
-                </div>
-              )}
-              {newDog.image && !uploading && (
-                <img src={newDog.image} alt="Preview" className="mt-2 h-32 object-cover rounded" />
-              )}
             </div>
           </div>
           <div className="flex justify-end gap-2 mt-4">
@@ -321,23 +427,74 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
                 </div>
                 <div className="col-span-2">
                   <label htmlFor={`edit-dog-image-${dog.id}`} className="block text-sm font-medium text-gray-700 mb-1">Фото</label>
+                  
+                  {/* Предпросмотр изображения для редактирования */}
+                  {imagePreview && isEditMode && (
+                    <div className="mb-3 p-4 bg-gray-50 rounded-lg border-2 border-dashed border-blue-300">
+                      <div className="flex items-start gap-4">
+                        <img 
+                          src={imagePreview} 
+                          alt="Preview" 
+                          className="w-32 h-32 object-cover rounded-lg shadow-md"
+                        />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium text-gray-700 mb-2">Предпросмотр</p>
+                          <p className="text-xs text-gray-500 mb-3">
+                            {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(2)} KB)
+                          </p>
+                          <div className="flex gap-2">
+                            <Button 
+                              onClick={handleImageUpload} 
+                              size="sm"
+                              disabled={uploading}
+                            >
+                              {uploading ? (
+                                <>
+                                  <FaSpinner className="animate-spin mr-2" />
+                                  Загрузка...
+                                </>
+                              ) : (
+                                <>
+                                  <FaImage className="mr-2" />
+                                  Загрузить
+                                </>
+                              )}
+                            </Button>
+                            <Button 
+                              onClick={handleCancelUpload} 
+                              variant="secondary" 
+                              size="sm"
+                              disabled={uploading}
+                            >
+                              <FaTimes className="mr-2" />
+                              Отмена
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Текущее изображение */}
+                  {editForm.image && !imagePreview && (
+                    <div className="mb-3">
+                      <img 
+                        src={editForm.image} 
+                        alt="Current" 
+                        className="h-32 object-cover rounded-lg shadow-md" 
+                      />
+                    </div>
+                  )}
+                  
+                  {/* Input для выбора нового файла */}
                   <input
                     id={`edit-dog-image-${dog.id}`}
                     type="file"
                     accept="image/*"
-                    onChange={(e) => handleImageUpload(e, true)}
+                    onChange={(e) => handleFileSelect(e, true)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                     disabled={loading || uploading}
                   />
-                  {uploading && (
-                    <div className="flex items-center gap-2 mt-2 text-blue-600">
-                      <FaSpinner className="animate-spin" />
-                      <span className="text-sm">Загрузка изображения...</span>
-                    </div>
-                  )}
-                  {editForm.image && !uploading && (
-                    <img src={editForm.image} alt="Preview" className="mt-2 h-32 object-cover rounded" />
-                  )}
                 </div>
                 <div className="col-span-2 flex justify-end gap-2">
                   <Button
