@@ -1,0 +1,122 @@
+{
+  "total": 19,
+  "success": 19,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "file": "D:\\Project\\sait\\public\\images\\1855.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376854/kennel/images/qpwcf0nsb7u32qn0zptf.jpg",
+      "publicId": "kennel/images/qpwcf0nsb7u32qn0zptf"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\about.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376857/kennel/images/se0nsyydyyhpttxcedks.jpg",
+      "publicId": "kennel/images/se0nsyydyyhpttxcedks"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\BTbreed.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376912/kennel/images/zo4oqzmlxblrs8hl93k5.jpg",
+      "publicId": "kennel/images/zo4oqzmlxblrs8hl93k5"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\darja.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376915/kennel/images/zfiugqujmgn6ixzs2kig.jpg",
+      "publicId": "kennel/images/zfiugqujmgn6ixzs2kig"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\dog1.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376918/kennel/images/kbfa2ipy1edrchsfnu8q.jpg",
+      "publicId": "kennel/images/kbfa2ipy1edrchsfnu8q"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\dog2.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376920/kennel/images/mjczg0skgihy3rw0vwhj.jpg",
+      "publicId": "kennel/images/mjczg0skgihy3rw0vwhj"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\dog3.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376923/kennel/images/v61tjzbosrlxstte3vlp.jpg",
+      "publicId": "kennel/images/v61tjzbosrlxstte3vlp"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\gohon.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376925/kennel/images/hrpe7qriallz3ta5rps6.jpg",
+      "publicId": "kennel/images/hrpe7qriallz3ta5rps6"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\hero-bg.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376932/kennel/images/qfsqtfcuws4gajolma3g.jpg",
+      "publicId": "kennel/images/qfsqtfcuws4gajolma3g"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\jamba.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376954/kennel/images/umobaseghyih3zro3qy2.jpg",
+      "publicId": "kennel/images/umobaseghyih3zro3qy2"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\labrima.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376957/kennel/images/ld7bj7nsbjsgaaw3kueq.jpg",
+      "publicId": "kennel/images/ld7bj7nsbjsgaaw3kueq"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\marat.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376958/kennel/images/ccacxo90shqu3dqmoeza.jpg",
+      "publicId": "kennel/images/ccacxo90shqu3dqmoeza"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\puppy1.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376961/kennel/images/xjy9zbpp6ktar37ie5nv.jpg",
+      "publicId": "kennel/images/xjy9zbpp6ktar37ie5nv"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\puppy2.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760376963/kennel/images/fmgnlbtfxjmnpgsiotun.jpg",
+      "publicId": "kennel/images/fmgnlbtfxjmnpgsiotun"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\images\\team2.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760377025/kennel/images/c6fyheiaxcyi6w6xlkos.jpg",
+      "publicId": "kennel/images/c6fyheiaxcyi6w6xlkos"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\uploads\\dogs\\-1760303498533-vb73cy.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760377047/kennel/dogs/irqk2up5sjt08vuwervn.jpg",
+      "publicId": "kennel/dogs/irqk2up5sjt08vuwervn"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\uploads\\dogs\\-1760303499601-1mjwau.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760377050/kennel/dogs/bgmuxypek24lqx7nnr0k.jpg",
+      "publicId": "kennel/dogs/bgmuxypek24lqx7nnr0k"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\uploads\\dogs\\0u7a4540.jpg-1760305523139-cmvcg3pvps.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760377053/kennel/dogs/iy8eox0fxkwacnguhe38.jpg",
+      "publicId": "kennel/dogs/iy8eox0fxkwacnguhe38"
+    },
+    {
+      "file": "D:\\Project\\sait\\public\\uploads\\dogs\\hara.jpg-1760304153509-nf7yxcy00i.jpg",
+      "success": true,
+      "cloudinaryUrl": "https://res.cloudinary.com/diodyqqes/image/upload/v1760377056/kennel/dogs/bp56vnuboa15dewrpsyc.jpg",
+      "publicId": "kennel/dogs/bp56vnuboa15dewrpsyc"
+    }
+  ]
+}
