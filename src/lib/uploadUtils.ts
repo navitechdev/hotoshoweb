@@ -1,5 +1,6 @@
 /**
  * Утилита для загрузки изображений на сервер
+ * Поддерживает как локальную загрузку, так и Cloudinary
  */
 
 export interface UploadResult {
@@ -9,19 +10,45 @@ export interface UploadResult {
   size?: number;
   type?: string;
   error?: string;
+  publicId?: string; // Cloudinary public ID
+  secureUrl?: string; // Cloudinary secure URL
+  width?: number;
+  height?: number;
+  format?: string;
+  bytes?: number;
+}
+
+export type UploadProvider = 'local' | 'cloudinary';
+
+export interface UploadOptions {
+  provider?: UploadProvider;
+  optimize?: boolean;
+  maxWidth?: number;
+  maxHeight?: number;
+  quality?: number;
 }
 
 /**
  * Загрузка файла на сервер
  * @param file - Файл для загрузки
  * @param type - Тип файла (dogs, puppies, images)
+ * @param options - Опции загрузки
  * @returns Promise с результатом загрузки
  */
 export async function uploadImage(
   file: File,
-  type: 'dogs' | 'puppies' | 'images' = 'images'
+  type: 'dogs' | 'puppies' | 'images' = 'images',
+  options: UploadOptions = {}
 ): Promise<UploadResult> {
   try {
+    const {
+      provider = 'cloudinary', // По умолчанию используем Cloudinary
+      optimize = true,
+      maxWidth = 1920,
+      maxHeight = 1080,
+      quality = 0.85
+    } = options;
+
     // Проверка размера файла (максимум 10MB)
     const maxSize = 10 * 1024 * 1024; // 10MB
     if (file.size > maxSize) {
@@ -40,13 +67,28 @@ export async function uploadImage(
       };
     }
 
+    // Оптимизация изображения перед загрузкой (если требуется)
+    let fileToUpload = file;
+    if (optimize && provider === 'local') {
+      try {
+        fileToUpload = await optimizeImage(file, maxWidth, maxHeight, quality);
+      } catch (error) {
+        console.warn('Image optimization failed, using original:', error);
+      }
+    }
+
     // Создаём FormData
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append('file', fileToUpload);
     formData.append('type', type);
 
+    // Выбираем endpoint в зависимости от провайдера
+    const endpoint = provider === 'cloudinary' 
+      ? `/api/upload-cloudinary?type=${type}` 
+      : '/api/upload';
+
     // Отправляем на сервер
-    const response = await fetch('/api/upload', {
+    const response = await fetch(endpoint, {
       method: 'POST',
       body: formData,
     });
@@ -68,6 +110,26 @@ export async function uploadImage(
       error: error instanceof Error ? error.message : 'Неизвестная ошибка',
     };
   }
+}
+
+/**
+ * Загрузка в Cloudinary (упрощённый вызов)
+ */
+export async function uploadToCloudinary(
+  file: File,
+  type: 'dogs' | 'puppies' | 'images' = 'images'
+): Promise<UploadResult> {
+  return uploadImage(file, type, { provider: 'cloudinary' });
+}
+
+/**
+ * Локальная загрузка (упрощённый вызов)
+ */
+export async function uploadLocal(
+  file: File,
+  type: 'dogs' | 'puppies' | 'images' = 'images'
+): Promise<UploadResult> {
+  return uploadImage(file, type, { provider: 'local', optimize: true });
 }
 
 /**

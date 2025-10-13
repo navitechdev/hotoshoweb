@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaImage, FaTrash, FaEdit, FaSave, FaTimes, FaSpinner } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 import Button from '../ui/Button';
+import { DragDropZone } from '../ui/DragDropZone';
 import { ImageContent, updateImage, deleteImage, addImage } from '../../lib/contentManager';
 import { uploadImage, optimizeImage } from '../../lib/uploadUtils';
 
@@ -26,9 +27,8 @@ const ImageEditor: React.FC<ImageEditorProps> = ({ images, section, onUpdate }) 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isEditMode, setIsEditMode] = useState(false);
 
-  // Функция для выбора файла и создания превью
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>, isEdit: boolean = false) => {
-    const file = e.target.files?.[0];
+  // Функция для выбора файла и создания превью (поддерживает drag-and-drop)
+  const handleFileSelect = (file: File, isEdit: boolean = false) => {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
@@ -170,61 +170,49 @@ const ImageEditor: React.FC<ImageEditorProps> = ({ images, section, onUpdate }) 
           <h4 className="font-medium mb-3">Новое изображение</h4>
           <div className="space-y-3">
             
-            {imagePreview && !isEditMode && (
-              <div className="mb-3 p-4 bg-gray-50 rounded-lg border-2 border-dashed border-blue-300">
-                <div className="flex items-start gap-4">
-                  <img 
-                    src={imagePreview} 
-                    alt="Preview" 
-                    className="w-32 h-32 object-cover rounded-lg shadow-md" 
-                  />
-                  <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-700 mb-2">Предпросмотр</p>
-                    <p className="text-xs text-gray-500 mb-3">
-                      {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(2)} KB)
-                    </p>
-                    <div className="flex gap-2">
-                      <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
-                        {uploading ? (
-                          <>
-                            <FaSpinner className="animate-spin mr-2" />
-                            Загрузка...
-                          </>
-                        ) : (
-                          <>
-                            <FaImage className="mr-2" />
-                            Загрузить
-                          </>
-                        )}
-                      </Button>
-                      <Button 
-                        onClick={handleCancelUpload} 
-                        variant="secondary" 
-                        size="sm"
-                        disabled={uploading}
-                      >
-                        <FaTimes className="mr-2" />
-                        Отмена
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
+            {/* Drag & Drop зона с предпросмотром */}
             <div>
-              <label htmlFor="upload-image" className="block text-sm font-medium text-gray-700 mb-1">
-                Загрузить файл
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Загрузить изображение
               </label>
-              <input
-                id="upload-image"
-                type="file"
+              <DragDropZone
+                onFileSelect={(file) => handleFileSelect(file, false)}
                 accept="image/*"
-                onChange={(e) => handleFileSelect(e, false)}
-                className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-white hover:file:bg-accent-dark"
+                maxSize={10 * 1024 * 1024}
                 disabled={uploading}
+                preview={imagePreview && !isEditMode ? imagePreview : newImage.url || null}
+                fileName={selectedFile?.name}
               />
+
+              {/* Кнопки загрузки для предпросмотра */}
+              {imagePreview && !isEditMode && !newImage.url && (
+                <div className="mt-3 flex gap-2">
+                  <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
+                    {uploading ? (
+                      <>
+                        <FaSpinner className="animate-spin mr-2" />
+                        Загрузка...
+                      </>
+                    ) : (
+                      <>
+                        <FaImage className="mr-2" />
+                        Загрузить
+                      </>
+                    )}
+                  </Button>
+                  <Button 
+                    onClick={handleCancelUpload} 
+                    variant="secondary" 
+                    size="sm"
+                    disabled={uploading}
+                  >
+                    <FaTimes className="mr-2" />
+                    Отмена
+                  </Button>
+                </div>
+              )}
             </div>
+
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Или введите URL
@@ -273,63 +261,53 @@ const ImageEditor: React.FC<ImageEditorProps> = ({ images, section, onUpdate }) 
             {editingId === image.id ? (
               <div className="space-y-3">
                 
-                {imagePreview && isEditMode && (
-                  <div className="mb-3 p-4 bg-gray-50 rounded-lg border-2 border-dashed border-blue-300">
-                    <div className="flex items-start gap-4">
-                      <img 
-                        src={imagePreview} 
-                        alt="Preview" 
-                        className="w-32 h-32 object-cover rounded-lg shadow-md" 
-                      />
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-700 mb-2">Предпросмотр</p>
-                        <p className="text-xs text-gray-500 mb-3">
-                          {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(2)} KB)
-                        </p>
-                        <div className="flex gap-2">
-                          <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
-                            {uploading ? (
-                              <>
-                                <FaSpinner className="animate-spin mr-2" />
-                                Загрузка...
-                              </>
-                            ) : (
-                              <>
-                                <FaImage className="mr-2" />
-                                Загрузить
-                              </>
-                            )}
-                          </Button>
-                          <Button 
-                            onClick={handleCancelUpload} 
-                            variant="secondary" 
-                            size="sm"
-                            disabled={uploading}
-                          >
-                            <FaTimes className="mr-2" />
-                            Отмена
-                          </Button>
-                        </div>
-                      </div>
+                {/* Drag & Drop зона с предпросмотром для редактирования */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Изображение
+                  </label>
+                  <DragDropZone
+                    onFileSelect={(file) => handleFileSelect(file, true)}
+                    accept="image/*"
+                    maxSize={10 * 1024 * 1024}
+                    disabled={uploading}
+                    preview={imagePreview && isEditMode ? imagePreview : editForm.url || null}
+                    fileName={selectedFile?.name}
+                  />
+
+                  {/* Кнопки загрузки для предпросмотра при редактировании */}
+                  {imagePreview && isEditMode && (
+                    <div className="mt-3 flex gap-2">
+                      <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
+                        {uploading ? (
+                          <>
+                            <FaSpinner className="animate-spin mr-2" />
+                            Загрузка...
+                          </>
+                        ) : (
+                          <>
+                            <FaImage className="mr-2" />
+                            Загрузить
+                          </>
+                        )}
+                      </Button>
+                      <Button 
+                        onClick={handleCancelUpload} 
+                        variant="secondary" 
+                        size="sm"
+                        disabled={uploading}
+                      >
+                        <FaTimes className="mr-2" />
+                        Отмена
+                      </Button>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
 
                 <div>
-                  <label htmlFor={`edit-upload-${image.id}`} className="block text-sm font-medium text-gray-700 mb-1">
-                    Загрузить новый файл
+                  <label htmlFor={`edit-url-${image.id}`} className="block text-sm font-medium text-gray-700 mb-1">
+                    Или введите URL
                   </label>
-                  <input
-                    id={`edit-upload-${image.id}`}
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => handleFileSelect(e, true)}
-                    className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-white hover:file:bg-accent-dark"
-                    disabled={uploading}
-                  />
-                </div>
-                <div>
-                  <label htmlFor={`edit-url-${image.id}`} className="block text-sm font-medium text-gray-700 mb-1">URL</label>
                   <input
                     id={`edit-url-${image.id}`}
                     type="text"

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaEdit, FaSave, FaTimes, FaPlus, FaTrash, FaSpinner, FaImage } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 import Button from '../ui/Button';
+import { DragDropZone } from '../ui/DragDropZone';
 import { PuppyContent, addPuppy, updatePuppy, deletePuppy } from '../../lib/contentManager';
 import { uploadImage, optimizeImage } from '../../lib/uploadUtils';
 
@@ -29,9 +30,8 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isEditMode, setIsEditMode] = useState(false);
 
-  // Функция для выбора файла и создания превью
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>, isEdit: boolean = false) => {
-    const file = e.target.files?.[0];
+  // Функция для выбора файла и создания превью (поддерживает drag-and-drop)
+  const handleFileSelect = (file: File, isEdit: boolean = false) => {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
@@ -244,79 +244,61 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
               />
             </div>
             <div className="col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 mb-3">
                 Фото щенка *
               </label>
               
-              {imagePreview && !isEditMode && (
-                <div className="mb-3 p-4 bg-gray-50 rounded-lg border-2 border-dashed border-blue-300">
-                  <div className="flex items-start gap-4">
-                    <img 
-                      src={imagePreview} 
-                      alt="Preview" 
-                      className="w-32 h-32 object-cover rounded-lg shadow-md" 
-                    />
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-700 mb-2">Предпросмотр</p>
-                      <p className="text-xs text-gray-500 mb-3">
-                        {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(2)} KB)
-                      </p>
-                      <div className="flex gap-2">
-                        <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
-                          {uploading ? (
-                            <>
-                              <FaSpinner className="animate-spin mr-2" />
-                              Загрузка...
-                            </>
-                          ) : (
-                            <>
-                              <FaImage className="mr-2" />
-                              Загрузить
-                            </>
-                          )}
-                        </Button>
-                        <Button 
-                          onClick={handleCancelUpload} 
-                          variant="secondary" 
-                          size="sm"
-                          disabled={uploading}
-                        >
-                          <FaTimes className="mr-2" />
-                          Отмена
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
+              {/* Drag & Drop зона с предпросмотром */}
+              <DragDropZone
+                onFileSelect={(file) => handleFileSelect(file, false)}
+                accept="image/*"
+                maxSize={10 * 1024 * 1024}
+                disabled={uploading}
+                preview={imagePreview && !isEditMode ? imagePreview : newPuppy.image || null}
+                fileName={selectedFile?.name}
+              />
+
+              {/* Кнопки загрузки для предпросмотра */}
+              {imagePreview && !isEditMode && !newPuppy.image && (
+                <div className="mt-3 flex gap-2">
+                  <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
+                    {uploading ? (
+                      <>
+                        <FaSpinner className="animate-spin mr-2" />
+                        Загрузка...
+                      </>
+                    ) : (
+                      <>
+                        <FaImage className="mr-2" />
+                        Загрузить
+                      </>
+                    )}
+                  </Button>
+                  <Button 
+                    onClick={handleCancelUpload} 
+                    variant="secondary" 
+                    size="sm"
+                    disabled={uploading}
+                  >
+                    <FaTimes className="mr-2" />
+                    Отмена
+                  </Button>
                 </div>
               )}
 
-              <div className="space-y-2">
-                <div>
-                  <label htmlFor="puppy-upload-image" className="block text-sm text-gray-600 mb-1">
-                    Загрузить файл
-                  </label>
-                  <input
-                    id="puppy-upload-image"
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => handleFileSelect(e, false)}
-                    className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-white hover:file:bg-accent-dark"
-                    disabled={uploading}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="puppy-image" className="block text-sm text-gray-600 mb-1">
-                    Или введите URL
-                  </label>
-                  <input
-                    id="puppy-image"
-                    type="text"
-                    value={newPuppy.image || ''}
-                    onChange={(e) => setNewPuppy({ ...newPuppy, image: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-                    placeholder="/images/puppy1.jpg"
-                  />
-                </div>
+              {/* Дополнительно: URL вручную */}
+              <div className="mt-3">
+                <label htmlFor="puppy-image" className="block text-sm text-gray-600 mb-1">
+                  Или введите URL
+                </label>
+                <input
+                  id="puppy-image"
+                  type="text"
+                  value={newPuppy.image || ''}
+                  onChange={(e) => setNewPuppy({ ...newPuppy, image: e.target.value })}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                  placeholder="/images/puppy1.jpg"
+                />
                 {newPuppy.image && (
                   <div className="mt-2 flex items-center gap-2">
                     <span className="text-green-600 text-sm">✓ Изображение загружено</span>
@@ -423,79 +405,61 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
                     />
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-gray-700 mb-3">
                       Фото щенка
                     </label>
                     
+                    {/* Drag & Drop зона с предпросмотром для редактирования */}
+                    <DragDropZone
+                      onFileSelect={(file) => handleFileSelect(file, true)}
+                      accept="image/*"
+                      maxSize={10 * 1024 * 1024}
+                      disabled={uploading}
+                      preview={imagePreview && isEditMode ? imagePreview : editForm.image || null}
+                      fileName={selectedFile?.name}
+                    />
+
+                    {/* Кнопки загрузки для предпросмотра при редактировании */}
                     {imagePreview && isEditMode && (
-                      <div className="mb-3 p-4 bg-gray-50 rounded-lg border-2 border-dashed border-blue-300">
-                        <div className="flex items-start gap-4">
-                          <img 
-                            src={imagePreview} 
-                            alt="Preview" 
-                            className="w-32 h-32 object-cover rounded-lg shadow-md" 
-                          />
-                          <div className="flex-1">
-                            <p className="text-sm font-medium text-gray-700 mb-2">Предпросмотр</p>
-                            <p className="text-xs text-gray-500 mb-3">
-                              {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(2)} KB)
-                            </p>
-                            <div className="flex gap-2">
-                              <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
-                                {uploading ? (
-                                  <>
-                                    <FaSpinner className="animate-spin mr-2" />
-                                    Загрузка...
-                                  </>
-                                ) : (
-                                  <>
-                                    <FaImage className="mr-2" />
-                                    Загрузить
-                                  </>
-                                )}
-                              </Button>
-                              <Button 
-                                onClick={handleCancelUpload} 
-                                variant="secondary" 
-                                size="sm"
-                                disabled={uploading}
-                              >
-                                <FaTimes className="mr-2" />
-                                Отмена
-                              </Button>
-                            </div>
-                          </div>
-                        </div>
+                      <div className="mt-3 flex gap-2">
+                        <Button onClick={handleImageUpload} size="sm" disabled={uploading}>
+                          {uploading ? (
+                            <>
+                              <FaSpinner className="animate-spin mr-2" />
+                              Загрузка...
+                            </>
+                          ) : (
+                            <>
+                              <FaImage className="mr-2" />
+                              Загрузить
+                            </>
+                          )}
+                        </Button>
+                        <Button 
+                          onClick={handleCancelUpload} 
+                          variant="secondary" 
+                          size="sm"
+                          disabled={uploading}
+                        >
+                          <FaTimes className="mr-2" />
+                          Отмена
+                        </Button>
                       </div>
                     )}
 
-                    <div className="space-y-2">
-                      <div>
-                        <label htmlFor={`edit-upload-${puppy.id}`} className="block text-sm text-gray-600 mb-1">
-                          Загрузить файл
-                        </label>
-                        <input
-                          id={`edit-upload-${puppy.id}`}
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) => handleFileSelect(e, true)}
-                          className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-accent file:text-white hover:file:bg-accent-dark"
-                          disabled={uploading}
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor={`edit-image-${puppy.id}`} className="block text-sm text-gray-600 mb-1">
-                          Или введите URL
-                        </label>
-                        <input
-                          id={`edit-image-${puppy.id}`}
-                          type="text"
-                          value={editForm.image || ''}
-                          onChange={(e) => setEditForm({ ...editForm, image: e.target.value })}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-                        />
-                      </div>
-                      {editForm.image && (
+                    {/* Дополнительно: URL вручную */}
+                    <div className="mt-3">
+                      <label htmlFor={`edit-image-${puppy.id}`} className="block text-sm text-gray-600 mb-1">
+                        Или введите URL
+                      </label>
+                      <input
+                        id={`edit-image-${puppy.id}`}
+                        type="text"
+                        value={editForm.image || ''}
+                        onChange={(e) => setEditForm({ ...editForm, image: e.target.value })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                      />
+                      {editForm.image && !imagePreview && (
                         <div className="mt-2 flex items-center gap-2">
                           <span className="text-green-600 text-sm">✓ Изображение загружено</span>
                           <img src={editForm.image} alt="Preview" className="max-h-40 rounded-lg object-cover" />
