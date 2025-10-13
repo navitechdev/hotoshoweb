@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaEdit, FaSave, FaTimes, FaPlus, FaTrash } from 'react-icons/fa';
 import Button from '../ui/Button';
+import { getImageUrl } from '@/lib/imageUrl';
 
 interface Puppy {
   id: number;
@@ -246,7 +247,7 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
                 disabled={loading}
               />
               {newPuppy.image && (
-                <img src={newPuppy.image} alt="Preview" className="mt-2 h-32 object-cover rounded" />
+                <img src={getImageUrl(newPuppy.image)} alt="Preview" className="mt-2 h-32 object-cover rounded" />
               )}
             </div>
           </div>
@@ -341,7 +342,7 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
                     disabled={loading}
                   />
                   {editForm.image && (
-                    <img src={editForm.image} alt="Preview" className="mt-2 h-32 object-cover rounded" />
+                    <img src={getImageUrl(editForm.image)} alt="Preview" className="mt-2 h-32 object-cover rounded" />
                   )}
                 </div>
                 <div className="col-span-2 flex justify-end gap-2">
@@ -365,7 +366,7 @@ const PuppyEditor: React.FC<PuppyEditorProps> = ({ puppies, onUpdate }) => {
               </div>
             ) : (
               <div className="flex items-center gap-4">
-                <img src={puppy.image} alt={puppy.name} className="w-20 h-20 object-cover rounded" />
+                <img src={getImageUrl(puppy.image)} alt={puppy.name} className="w-20 h-20 object-cover rounded" />
                 <div className="flex-1">
                   <h4 className="font-medium">{puppy.name}</h4>
                   {puppy.description && <p className="text-sm text-gray-600">{puppy.description}</p>}

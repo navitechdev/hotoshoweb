@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import Button from '../ui/Button';
 import { DragDropZone } from '../ui/DragDropZone';
 import { uploadImage, optimizeImage } from '../../lib/uploadUtils';
+import { getImageUrl } from '@/lib/imageUrl';
 
 interface Dog {
   id: number;
@@ -469,7 +470,7 @@ const DogEditor: React.FC<DogEditorProps> = ({ dogs, onUpdate }) => {
               </div>
             ) : (
               <div className="flex items-center gap-4">
-                <img src={dog.image} alt={dog.name} className="w-20 h-20 object-cover rounded" />
+                <img src={getImageUrl(dog.image)} alt={dog.name} className="w-20 h-20 object-cover rounded" />
                 <div className="flex-1">
                   <h4 className="font-medium">{dog.name}</h4>
                   <p className="text-sm text-gray-600">{dog.title}</p>

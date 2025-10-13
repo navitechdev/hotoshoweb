@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaImage, FaTrash, FaEdit, FaSave, FaTimes } from 'react-icons/fa';
 import Button from '../ui/Button';
+import { getImageUrl } from '@/lib/imageUrl';
 
 interface Image {
   id: number;
@@ -190,7 +191,7 @@ const ImageEditor: React.FC<ImageEditorProps> = ({ images, section, onUpdate }) 
             </div>
             {newImage.url && (
               <div className="mt-2">
-                <img src={newImage.url} alt="Preview" className="max-h-40 rounded-lg" />
+                <img src={getImageUrl(newImage.url)} alt="Preview" className="max-h-40 rounded-lg" />
               </div>
             )}
             <div className="flex justify-end gap-2">
@@ -252,7 +253,7 @@ const ImageEditor: React.FC<ImageEditorProps> = ({ images, section, onUpdate }) 
                   />
                 </div>
                 {editForm.url && (
-                  <img src={editForm.url} alt="Preview" className="max-h-40 rounded-lg" />
+                  <img src={getImageUrl(editForm.url)} alt="Preview" className="max-h-40 rounded-lg" />
                 )}
                 <div className="flex gap-2">
                   <Button onClick={() => handleSave(image.id)} size="sm" disabled={loading}>
@@ -273,7 +274,7 @@ const ImageEditor: React.FC<ImageEditorProps> = ({ images, section, onUpdate }) 
               </div>
             ) : (
               <>
-                <img src={image.url} alt={image.alt} className="w-full h-40 object-cover rounded-lg mb-3" />
+                <img src={getImageUrl(image.url)} alt={image.alt} className="w-full h-40 object-cover rounded-lg mb-3" />
                 <p className="text-sm text-gray-600 mb-3">{image.alt}</p>
                 <div className="flex gap-2">
                   <Button onClick={() => handleEdit(image)} size="sm" variant="secondary" disabled={loading}>

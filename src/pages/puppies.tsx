@@ -10,6 +10,8 @@ import ImageModal from '../components/ui/ImageModal';
 import { PuppyContent } from '../lib/contentManager';
 // Hooks
 import { usePuppies } from '../hooks/useContentData';
+// Utils
+import { getImageUrl } from '../lib/imageUrl';
 
 // Mock data (резервные данные, если в админке ничего нет)
 const defaultPuppies: PuppyContent[] = [
@@ -122,10 +124,10 @@ const Puppies: React.FC = () => {
                 >
                   <div 
                     className="h-64 overflow-hidden cursor-pointer group relative"
-                    onClick={() => handleImageClick(puppy.image, puppy.name)}
+                    onClick={() => handleImageClick(getImageUrl(puppy.image), puppy.name)}
                   >
                     <img
-                      src={puppy.image}
+                      src={getImageUrl(puppy.image)}
                       alt={puppy.name}
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     />

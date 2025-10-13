@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import Image, { StaticImageData } from 'next/image';
 import { FaVenus, FaMars, FaPaw, FaSearchPlus } from 'react-icons/fa';
 import ImageModal from '../ui/ImageModal';
+import { getImageUrl } from '@/lib/imageUrl';
 
 type Gender = 'male' | 'female';
 
@@ -24,7 +25,9 @@ const DogCard: React.FC<DogCardProps> = ({
   className = '',
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const imageSrc = typeof image === 'string' ? image : image.src;
+  // Преобразуем URL с поддержкой Cloudinary для /uploads/ путей
+  const rawImageSrc = typeof image === 'string' ? image : image.src;
+  const imageSrc = getImageUrl(rawImageSrc);
 
   const handleImageClick = (e: React.MouseEvent) => {
     e.preventDefault();

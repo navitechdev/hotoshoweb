@@ -72,7 +72,11 @@ export default async function handler(
       return res.status(500).json(result);
     }
 
-    return res.status(200).json(result);
+    // Возвращаем результат с url = secureUrl для совместимости
+    return res.status(200).json({
+      ...result,
+      url: result.secureUrl || result.url // Приоритет HTTPS URL
+    });
 
   } catch (error: any) {
     console.error('Upload error:', error);
